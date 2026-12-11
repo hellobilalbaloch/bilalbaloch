@@ -1,0 +1,196 @@
+"use client";
+
+import React, { useState } from "react";
+import { BookOpen } from "lucide-react";
+import { Plus_Jakarta_Sans } from "next/font/google";
+
+const displayFont = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+});
+
+interface BookEntry {
+  id: string;
+  year: string;
+  readDate: string;
+  title: string;
+  author: string;
+  note: string;
+  coverSrc?: string;
+}
+
+const BOOKS: BookEntry[] = [
+ 
+  {
+    id: "precalculus-sullivan",
+    year: "2026",
+    readDate: "2026",
+    title: "Precalculus",
+    author: "Michael Sullivan",
+    note: "Worked through functions, graphs, trigonometry, and analytic problem sets to build steady mathematical fluency.",
+    coverSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFOugQ8Cgcvd5w-cYfm3D4OTW2i3cUgjTlyC7WHNl7k98Od-9wTh_uEY6v&s=10",
+  },
+  {
+    id: "basic-mathematics-lang",
+    year: "2026",
+    readDate: "2026",
+    title: "Basic Mathematics",
+    author: "Serge Lang",
+    note: "Focused on core algebraic structure, geometry, and clear reasoning from foundational definitions.",
+    coverSrc: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1388746522i/79781.jpg",
+  },
+];
+
+function BookCover({
+  title,
+  author,
+  coverSrc,
+}: {
+  title: string;
+  author: string;
+  coverSrc?: string;
+}) {
+  const [imgError, setImgError] = useState(false);
+
+  if (!coverSrc || imgError) {
+    return (
+      <div className="flex aspect-[2/3] w-full flex-col justify-between rounded-lg border border-[#E5E5E3] bg-white p-3.5 text-[#13221F] shadow-[0_4px_16px_rgba(19,34,31,0.04)]">
+        <div className="flex items-center justify-between border-b border-[#E5E5E3] pb-2">
+          <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#6E7275]">
+            Book
+          </span>
+          <BookOpen className="h-3.5 w-3.5 text-[#595D60]" />
+        </div>
+
+        <div className="my-auto py-2">
+          <p
+            className={`${displayFont.className} line-clamp-3 text-[14px] font-medium leading-snug tracking-[-0.015em] text-[#13221F]`}
+          >
+            {title}
+          </p>
+          <p className="mt-1 line-clamp-1 text-[11px] text-[#595D60]">
+            {author}
+          </p>
+        </div>
+
+        <div className="border-t border-[#E5E5E3] pt-2">
+          <span className="block h-1 w-7 rounded-full bg-[#FEF08A]" />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="aspect-[2/3] w-full overflow-hidden rounded-lg border border-[#E5E5E3] bg-white shadow-[0_4px_16px_rgba(19,34,31,0.04)]">
+      <img
+        src={coverSrc}
+        alt={`${title} by ${author}`}
+        onError={() => setImgError(true)}
+        className="h-full w-full object-cover"
+      />
+    </div>
+  );
+}
+
+export function BooksSection() {
+  return (
+    <section
+      id="books"
+      className="w-full border-b border-[#E5E5E3] bg-[#F8F6F1] py-20 sm:py-24 lg:py-28"
+    >
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+        {/* Section Header Line */}
+        <div className="flex items-center justify-between border-b border-[#E5E5E3] pb-4">
+          <div className="inline-flex items-center gap-2.5">
+            <span className="h-2 w-2 rounded-full bg-[#13221F]" />
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#595D60]">
+              Books
+            </span>
+          </div>
+          <span className="text-xs font-medium tracking-[0.06em] text-[#6E7275]">
+            Reading Log
+          </span>
+        </div>
+
+        {/* Heading */}
+        <div className="mt-12 max-w-2xl lg:mt-14">
+          <h2
+            className={`${displayFont.className} text-[32px] font-medium leading-[1.12] tracking-[-0.03em] text-[#13221F] sm:text-[40px] lg:text-[44px]`}
+          >
+            Books I&apos;ve read.
+          </h2>
+        </div>
+
+        {/* Timeline Reading List */}
+        <div className="mt-12 divide-y divide-[#E5E5E3] border-t border-b border-[#E5E5E3] lg:mt-14">
+          {BOOKS.map((book, idx) => {
+            const showYear =
+              idx === 0 || BOOKS[idx - 1].year !== book.year;
+
+            return (
+              <article
+                key={book.id}
+                className="grid grid-cols-1 gap-5 py-8 sm:grid-cols-12 sm:items-start sm:gap-6 lg:py-9"
+              >
+                {/* Left Year Column with Vertical Hairline */}
+                <div className="sm:col-span-2">
+                  {showYear ? (
+                    <div className="flex items-center gap-3 sm:items-stretch">
+                      <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#13221F]">
+                        {book.year}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="hidden w-[1.5px] bg-[#D4D4D2] sm:block"
+                      />
+                    </div>
+                  ) : (
+                    <div className="hidden h-full sm:flex sm:pl-[38px]">
+                      <span
+                        aria-hidden="true"
+                        className="block h-full w-[1.5px] bg-[#E5E5E3]"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* Book Cover */}
+                <div className="w-28 sm:col-span-2 sm:w-full">
+                  <BookCover
+                    title={book.title}
+                    author={book.author}
+                    coverSrc={book.coverSrc}
+                  />
+                </div>
+
+                {/* Metadata, Title, Author & Note */}
+                <div className="sm:col-span-8 sm:pl-2">
+                  <div className="flex items-center gap-2 text-xs font-medium text-[#6E7275]">
+                    <span className="h-3 w-[1.5px] bg-[#A3A7AA]" />
+                    <span>{book.readDate}</span>
+                  </div>
+
+                  <h3
+                    className={`${displayFont.className} mt-2 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#13221F] sm:text-[22px]`}
+                  >
+                    {book.title}
+                  </h3>
+
+                  <p className="mt-1 text-[14px] font-medium text-[#595D60]">
+                    {book.author}
+                  </p>
+
+                  <p className="mt-3 max-w-2xl text-[14px] leading-[1.65] text-[#4A4F52] sm:text-[15px]">
+                    {book.note}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default BooksSection;
