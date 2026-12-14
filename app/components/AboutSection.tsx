@@ -68,13 +68,6 @@ export function AboutSection() {
               <p>
                 I'm Bilal Baloch—a student from Hyderabad building web stuff and working through maths, physics, and side ideas as I go.
                </p>
-
-              <p>
-                From structured study systems to practical workflow and
-                productivity tools, I approach every build from first
-                principles—prioritizing clarity, maintainability, and
-                dependable execution over unnecessary complexity.
-              </p>
             </div>
 
             {/* Quiet Two-Column Fact Row */}
