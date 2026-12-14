@@ -18,6 +18,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "About", href: "#about" },
+    { label: "Movies", href: "/movie" },
   { label: "Books", href: "#books" },
   { label: "Contact", href: "#contact" },
   { label: "GitHub", href: "https://github.com/hellobilalbaloch", external: true },

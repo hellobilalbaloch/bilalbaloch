@@ -51,7 +51,7 @@ export function HeroSection() {
           </div>
 
           <span className="hidden text-xs font-medium tracking-[0.06em] text-[#6E7275] sm:inline-block">
-            Based in Hyderabad, PK · Available for select projects
+            Based in Hyderabad, PK
           </span>
         </div>
 
@@ -72,14 +72,13 @@ export function HeroSection() {
           {/* Right 4 Columns: Bio & Action Buttons */}
           <div className="flex flex-col justify-between border-t border-[#E5E5E3] pt-7 lg:col-span-4 lg:border-t-0 lg:border-l lg:border-[#E5E5E3] lg:pt-0 lg:pl-8">
             <p className="text-[16px] font-normal leading-[1.65] text-[#595D60] sm:text-[17px]">
-              Hi there — I&apos;m a student, developer, and problem solver
-              focused on full-stack web engineering, clean system architecture,
-              and building fast, resilient tools that solve real-world problems.
+
+              Hi there I&apos;m a student building web systems and apps alongside diving into maths, physics, and other side rabbit holes that catch my curiosity.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
-                href="#projects"
+                href="/project"
                 onClick={(e) => handleSmoothScroll(e, "#projects")}
                 className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#13221F] px-6 text-[14px] font-medium text-[#F8F6F1] transition-all hover:bg-[#233834]"
               >

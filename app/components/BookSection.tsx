@@ -9,37 +9,105 @@ const displayFont = Plus_Jakarta_Sans({
   weight: ["500", "600"],
 });
 
+type ReadingStatus = "reading" | "read" | "will-read";
+
 interface BookEntry {
   id: string;
   year: string;
   readDate: string;
+  status: ReadingStatus;
   title: string;
   author: string;
   note: string;
   coverSrc?: string;
 }
 
-const BOOKS: BookEntry[] = [
- 
+const STATUS_CONFIG: Record<
+  ReadingStatus,
   {
-    id: "precalculus-sullivan",
+    label: string;
+    dotClass: string;
+    badgeClass: string;
+  }
+> = {
+  reading: {
+    label: "Reading",
+    dotClass: "bg-[#15803D] animate-pulse",
+    badgeClass: "border-[#BBF7D0] bg-[#F0FDF4] text-[#166534]",
+  },
+  read: {
+    label: "Read",
+    dotClass: "bg-[#13221F]",
+    badgeClass: "border-[#E5E5E3] bg-white text-[#13221F]",
+  },
+  "will-read": {
+    label: "Will Read",
+    dotClass: "bg-[#CA8A04]",
+    badgeClass: "border-[#FDE047] bg-[#FEFCE8] text-[#854D0E]",
+  },
+};
+
+const BOOKS: BookEntry[] = [
+  {
+    id: "Precalculus Sullivan",
     year: "2026",
     readDate: "2026",
+    status: "read",
     title: "Precalculus",
     author: "Michael Sullivan",
     note: "Worked through functions, graphs, trigonometry, and analytic problem sets to build steady mathematical fluency.",
-    coverSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFOugQ8Cgcvd5w-cYfm3D4OTW2i3cUgjTlyC7WHNl7k98Od-9wTh_uEY6v&s=10",
+    coverSrc:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFOugQ8Cgcvd5w-cYfm3D4OTW2i3cUgjTlyC7WHNl7k98Od-9wTh_uEY6v&s=10",
   },
+ 
   {
     id: "basic-mathematics-lang",
     year: "2026",
     readDate: "2026",
+    status: "read",
     title: "Basic Mathematics",
     author: "Serge Lang",
     note: "Focused on core algebraic structure, geometry, and clear reasoning from foundational definitions.",
-    coverSrc: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1388746522i/79781.jpg",
+    coverSrc:
+      "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1388746522i/79781.jpg",
+  },
+   {
+    id: "The War of Art",
+    year: "2026",
+    readDate: "2026",
+    status: "reading",
+    title: "The War of Art",
+    author: "Steven Pressfie",
+    note: "Studying how internal resistance disguises itself as procrastination and self-doubt, and learning to sit down and do the work anyway.",
+    coverSrc:
+      "https://book-shelf.pk/cdn/shop/products/the-war-of-art-by-steven-pressfield-bookshelfpk-pakistan-6107992.jpg?v=1763059911",
+  },
+
+  {
+    id: "Everything You Need to Ace Geometry",
+    year: "2026",
+    readDate: "2026",
+    status: "will-read",
+    title: "Everything You Need to Ace Geometry",
+    author: "Christy Needham",
+    note: "Lined up to review proofs, angles, triangles, and spatial rules in a quick, visual format alongside heavier math textbooks.",
+    coverSrc:
+      "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1590954263i/49151025.jpg",
   },
 ];
+
+function StatusBadge({ status }: { status: ReadingStatus }) {
+  const config = STATUS_CONFIG[status];
+
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-[0.02em] ${config.badgeClass}`}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full ${config.dotClass}`} />
+      {config.label}
+    </span>
+  );
+}
 
 function BookCover({
   title,
@@ -124,8 +192,7 @@ export function BooksSection() {
         {/* Timeline Reading List */}
         <div className="mt-12 divide-y divide-[#E5E5E3] border-t border-b border-[#E5E5E3] lg:mt-14">
           {BOOKS.map((book, idx) => {
-            const showYear =
-              idx === 0 || BOOKS[idx - 1].year !== book.year;
+            const showYear = idx === 0 || BOOKS[idx - 1].year !== book.year;
 
             return (
               <article
@@ -163,15 +230,18 @@ export function BooksSection() {
                   />
                 </div>
 
-                {/* Metadata, Title, Author & Note */}
+                {/* Metadata, Status, Title, Author & Note */}
                 <div className="sm:col-span-8 sm:pl-2">
-                  <div className="flex items-center gap-2 text-xs font-medium text-[#6E7275]">
-                    <span className="h-3 w-[1.5px] bg-[#A3A7AA]" />
-                    <span>{book.readDate}</span>
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#6E7275]">
+                    <div className="flex items-center gap-2">
+                      <span className="h-3 w-[1.5px] bg-[#A3A7AA]" />
+                      <span>{book.readDate}</span>
+                    </div>
+                    <StatusBadge status={book.status} />
                   </div>
 
                   <h3
-                    className={`${displayFont.className} mt-2 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#13221F] sm:text-[22px]`}
+                    className={`${displayFont.className} mt-2.5 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#13221F] sm:text-[22px]`}
                   >
                     {book.title}
                   </h3>
