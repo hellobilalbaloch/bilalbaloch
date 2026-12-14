@@ -66,11 +66,8 @@ export function AboutSection() {
           <div className="lg:col-span-7 lg:border-l lg:border-[#E5E5E3] lg:pl-12">
             <div className="space-y-5 text-[16px] leading-[1.72] text-[#3E4346] sm:text-[17px]">
               <p>
-                I&apos;m Bilal Baloch, a developer focused on building fast,
-                structured, and reliable web applications. My work spans
-                full-stack product architecture, relational data modeling, and
-                clean user interfaces that stay out of the user&apos;s way.
-              </p>
+                I'm Bilal Baloch—a student from Hyderabad building web stuff and working through maths, physics, and side ideas as I go.
+               </p>
 
               <p>
                 From structured study systems to practical workflow and
