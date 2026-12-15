@@ -1,13 +1,16 @@
-"use client";
-
+"use client"
 import React, { useState } from "react";
 import { Film } from "lucide-react";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { Metadata } from "next";
 
 const displayFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["500", "600"],
 });
+
+
+
 
 interface MovieEntry {
   id: string;
