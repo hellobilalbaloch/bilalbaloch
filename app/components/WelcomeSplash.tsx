@@ -9,47 +9,32 @@ const font = Plus_Jakarta_Sans({
   weight: ["500", "600"],
 });
 
-const INITIAL_LOAD_KEY = "welcomeLayerInitialDoneV1";
-
-function isPageReloadOrFirstVisit(includeFirstVisit = false): boolean {
-  if (typeof window === "undefined") return false;
-
-  try {
-    const entries = performance.getEntriesByType("navigation");
-    const navEntry = entries[0] as PerformanceNavigationTiming | undefined;
-
-    if (navEntry?.type === "reload") {
-      return true;
-    }
-
-    if (includeFirstVisit) {
-      const seenInitial = sessionStorage.getItem(INITIAL_LOAD_KEY);
-      if (!seenInitial) {
-        sessionStorage.setItem(INITIAL_LOAD_KEY, "1");
-        return true;
-      }
-    }
-  } catch {
-    // Fallback if PerformanceNavigationTiming or sessionStorage is restricted
-  }
-
-  return false;
-}
+const FIRST_ENTRY_KEY = "bilalWelcomeFirstEntryV1";
 
 export function WelcomeLayer({
   durationMs = 4500,
-  includeFirstVisit = false,
+  showOnFirstLoad = true,
 }: {
   durationMs?: number;
-  includeFirstVisit?: boolean;
+  showOnFirstLoad?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    if (!isPageReloadOrFirstVisit(includeFirstVisit)) {
-      return;
+    if (!showOnFirstLoad) return;
+
+    let shouldShow = false;
+    try {
+      if (!sessionStorage.getItem(FIRST_ENTRY_KEY)) {
+        sessionStorage.setItem(FIRST_ENTRY_KEY, "1");
+        shouldShow = true;
+      }
+    } catch {
+      shouldShow = true;
     }
+
+    if (!shouldShow) return;
 
     const showTimer = window.setTimeout(() => setOpen(true), 60);
     const exitTimer = window.setTimeout(
@@ -66,7 +51,7 @@ export function WelcomeLayer({
       window.clearTimeout(exitTimer);
       window.clearTimeout(closeTimer);
     };
-  }, [durationMs, includeFirstVisit]);
+  }, [durationMs, showOnFirstLoad]);
 
   const dismiss = () => {
     setExiting(true);
