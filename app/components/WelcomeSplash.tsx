@@ -9,49 +9,62 @@ const font = Plus_Jakarta_Sans({
   weight: ["500", "600"],
 });
 
-const FIRST_ENTRY_KEY = "bilalWelcomeFirstEntryV1";
+const RELOAD_PENDING_KEY = "bilalReloadOnlyWelcomeV1";
 
 export function WelcomeLayer({
   durationMs = 4500,
-  showOnFirstLoad = true,
 }: {
   durationMs?: number;
-  showOnFirstLoad?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    if (!showOnFirstLoad) return;
+    const markBeforeUnload = () => {
+      try {
+        sessionStorage.setItem(RELOAD_PENDING_KEY, "1");
+      } catch {
+        // Ignore storage restrictions
+      }
+    };
 
-    let shouldShow = false;
+    window.addEventListener("pagehide", markBeforeUnload);
+    window.addEventListener("beforeunload", markBeforeUnload);
+
+    let wasReloaded = false;
     try {
-      if (!sessionStorage.getItem(FIRST_ENTRY_KEY)) {
-        sessionStorage.setItem(FIRST_ENTRY_KEY, "1");
-        shouldShow = true;
+      wasReloaded = sessionStorage.getItem(RELOAD_PENDING_KEY) === "1";
+      if (wasReloaded) {
+        sessionStorage.removeItem(RELOAD_PENDING_KEY);
       }
     } catch {
-      shouldShow = true;
+      wasReloaded = false;
     }
 
-    if (!shouldShow) return;
+    let showTimer: number | undefined;
+    let exitTimer: number | undefined;
+    let closeTimer: number | undefined;
 
-    const showTimer = window.setTimeout(() => setOpen(true), 60);
-    const exitTimer = window.setTimeout(
-      () => setExiting(true),
-      Math.max(500, durationMs - 400)
-    );
-    const closeTimer = window.setTimeout(() => {
-      setOpen(false);
-      setExiting(false);
-    }, durationMs);
+    if (wasReloaded) {
+      showTimer = window.setTimeout(() => setOpen(true), 60);
+      exitTimer = window.setTimeout(
+        () => setExiting(true),
+        Math.max(500, durationMs - 400)
+      );
+      closeTimer = window.setTimeout(() => {
+        setOpen(false);
+        setExiting(false);
+      }, durationMs);
+    }
 
     return () => {
-      window.clearTimeout(showTimer);
-      window.clearTimeout(exitTimer);
-      window.clearTimeout(closeTimer);
+      window.removeEventListener("pagehide", markBeforeUnload);
+      window.removeEventListener("beforeunload", markBeforeUnload);
+      if (showTimer) window.clearTimeout(showTimer);
+      if (exitTimer) window.clearTimeout(exitTimer);
+      if (closeTimer) window.clearTimeout(closeTimer);
     };
-  }, [durationMs, showOnFirstLoad]);
+  }, [durationMs]);
 
   const dismiss = () => {
     setExiting(true);
