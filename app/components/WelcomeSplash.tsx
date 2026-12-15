@@ -10,11 +10,14 @@ const font = Plus_Jakarta_Sans({
 });
 
 const RELOAD_PENDING_KEY = "bilalReloadOnlyWelcomeV1";
+const INITIAL_FIRST_LOAD_KEY = "bilalWelcomeInitialDoneV1";
 
 export function WelcomeLayer({
   durationMs = 4500,
+  showOnFirstLoad = false,
 }: {
   durationMs?: number;
+  showOnFirstLoad?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [exiting, setExiting] = useState(false);
@@ -31,21 +34,28 @@ export function WelcomeLayer({
     window.addEventListener("pagehide", markBeforeUnload);
     window.addEventListener("beforeunload", markBeforeUnload);
 
-    let wasReloaded = false;
+    let shouldOpen = false;
     try {
-      wasReloaded = sessionStorage.getItem(RELOAD_PENDING_KEY) === "1";
+      const wasReloaded = sessionStorage.getItem(RELOAD_PENDING_KEY) === "1";
       if (wasReloaded) {
         sessionStorage.removeItem(RELOAD_PENDING_KEY);
+        shouldOpen = true;
+      } else if (showOnFirstLoad) {
+        const seenInitial = sessionStorage.getItem(INITIAL_FIRST_LOAD_KEY);
+        if (!seenInitial) {
+          sessionStorage.setItem(INITIAL_FIRST_LOAD_KEY, "1");
+          shouldOpen = true;
+        }
       }
     } catch {
-      wasReloaded = false;
+      shouldOpen = false;
     }
 
     let showTimer: number | undefined;
     let exitTimer: number | undefined;
     let closeTimer: number | undefined;
 
-    if (wasReloaded) {
+    if (shouldOpen) {
       showTimer = window.setTimeout(() => setOpen(true), 60);
       exitTimer = window.setTimeout(
         () => setExiting(true),
@@ -64,7 +74,7 @@ export function WelcomeLayer({
       if (exitTimer) window.clearTimeout(exitTimer);
       if (closeTimer) window.clearTimeout(closeTimer);
     };
-  }, [durationMs]);
+  }, [durationMs, showOnFirstLoad]);
 
   const dismiss = () => {
     setExiting(true);
