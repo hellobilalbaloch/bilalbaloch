@@ -9,28 +9,53 @@ const font = Plus_Jakarta_Sans({
   weight: ["500", "600"],
 });
 
+const INITIAL_LOAD_KEY = "welcomeLayerInitialDoneV1";
+
+function isPageReloadOrFirstVisit(includeFirstVisit = false): boolean {
+  if (typeof window === "undefined") return false;
+
+  try {
+    const entries = performance.getEntriesByType("navigation");
+    const navEntry = entries[0] as PerformanceNavigationTiming | undefined;
+
+    if (navEntry?.type === "reload") {
+      return true;
+    }
+
+    if (includeFirstVisit) {
+      const seenInitial = sessionStorage.getItem(INITIAL_LOAD_KEY);
+      if (!seenInitial) {
+        sessionStorage.setItem(INITIAL_LOAD_KEY, "1");
+        return true;
+      }
+    }
+  } catch {
+    // Fallback if PerformanceNavigationTiming or sessionStorage is restricted
+  }
+
+  return false;
+}
+
 export function WelcomeLayer({
   durationMs = 4500,
-  alwaysShow = true,
+  includeFirstVisit = false,
 }: {
   durationMs?: number;
-  alwaysShow?: boolean;
+  includeFirstVisit?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    if (!alwaysShow) {
-      try {
-        if (sessionStorage.getItem("welcomeLayerSeen") === "1") return;
-        sessionStorage.setItem("welcomeLayerSeen", "1");
-      } catch {
-        // Ignore storage errors
-      }
+    if (!isPageReloadOrFirstVisit(includeFirstVisit)) {
+      return;
     }
 
     const showTimer = window.setTimeout(() => setOpen(true), 60);
-    const exitTimer = window.setTimeout(() => setExiting(true), durationMs - 400);
+    const exitTimer = window.setTimeout(
+      () => setExiting(true),
+      Math.max(500, durationMs - 400)
+    );
     const closeTimer = window.setTimeout(() => {
       setOpen(false);
       setExiting(false);
@@ -41,7 +66,7 @@ export function WelcomeLayer({
       window.clearTimeout(exitTimer);
       window.clearTimeout(closeTimer);
     };
-  }, [alwaysShow, durationMs]);
+  }, [durationMs, includeFirstVisit]);
 
   const dismiss = () => {
     setExiting(true);
