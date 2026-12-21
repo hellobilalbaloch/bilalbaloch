@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { HeroSection } from "./components/hero";
 import AboutSection from "./components/AboutSection";
-import PrivacyPage from "./components/PrivacyPage";
 import BooksSection from "./components/BookSection";
 import ContactLinksSection from "./components/ContactLinksSection";
+import PrivacyPage from "./components/privacy";
 
 export default function Home() {
   return (
@@ -12,7 +12,7 @@ export default function Home() {
         <AboutSection/>
         <BooksSection/>
         <ContactLinksSection/>
-<PrivacyPage/>
+        <PrivacyPage/>
     </div>
   );
 }
