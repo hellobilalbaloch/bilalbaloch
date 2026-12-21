@@ -7,7 +7,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-const UPDATED = "December 21, 2026";
+const UPDATED = "December 19, 2026";
 const EMAIL = "bilalbalochwork@gmail.com";
 
 export const metadata: Metadata = {
@@ -97,7 +97,7 @@ export default function PrivacyPage() {
         </p>
       </header>
 
-      <nav aria-label="On this page" className="mt-12 border-t border-[#E3E2DC] pt-8">
+      {/* <nav aria-label="On this page" className="mt-12 border-t border-[#E3E2DC] pt-8">
         <p className="text-[13px] uppercase tracking-[0.2em] text-[#4A5550]">On this page</p>
         <ul className="mt-4 grid gap-x-8 gap-y-2 text-[15px] sm:grid-cols-2">
           {toc.map(([id, label]) => (
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
             </li>
           ))}
         </ul>
-      </nav>
+      </nav> */}
 
       <div className="mt-12">
         <Section id="summary" title="In short">
