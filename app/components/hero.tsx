@@ -34,65 +34,73 @@ export function HeroSection() {
       id="top"
       className="relative w-full overflow-hidden border-b border-[#E5E5E3] bg-[#F8F6F1]"
     >
-      {/* Subtle architectural hairlines */}
+      {/* Subtle grid background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#E5E5E34D_1px,transparent_1px),linear-gradient(to_bottom,#E5E5E34D_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,#000_55%,transparent_100%)]"
       />
 
       <div className="relative mx-auto max-w-[1280px] px-5 pt-16 pb-16 sm:px-8 sm:pt-20 sm:pb-20 lg:px-10 lg:pt-24 lg:pb-24">
-        {/* Top Metadata Eyebrow */}
+        {/* Top Metadata Row */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E3] pb-4">
           <div className="inline-flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-[#13221F]" />
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full bg-[#13221F]"
+            />
             <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#595D60]">
-              Web Developer &amp; Building Real-World Solutions
+              Student | Web Developer
             </span>
           </div>
 
-          <span className="hidden text-xs font-medium tracking-[0.06em] text-[#6E7275] sm:inline-block">
-            Based in Hyderabad, PK
+          <span className="text-xs font-medium tracking-[0.06em] text-[#6E7275]">
+            Hyderabad, PK
           </span>
         </div>
 
-        {/* Desktop 12-Column Split (Mobile stays single-column vertical flow) */}
+        {/* 12-Column Split */}
         <div className="mt-10 grid grid-cols-1 gap-10 sm:mt-12 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-12">
-          {/* Left 8 Columns: Display Headline */}
+          {/* Left 8 Columns: Primary Headline */}
           <div className="lg:col-span-8">
             <h1
-              className={`${displayFont.className} text-[42px] font-medium leading-[1.06] tracking-[-0.035em] text-[#13221F] sm:text-[56px] lg:text-[64px] xl:text-[68px]`}
+              className={`${displayFont.className} text-[40px] font-medium leading-[1.06] tracking-[-0.035em] text-[#13221F] sm:text-[54px] lg:text-[62px] xl:text-[66px]`}
             >
               Meet Bilal Baloch.
-              <span className="mt-2 block text-[#4C5653]">
-                Turning complex ideas into clear, dependable software.
-              </span>
             </h1>
+            <p className="mt-4 max-w-2xl text-[18px] leading-[1.55] text-[#4C5653] sm:text-[20px]">
+              Full-stack web apps, clean interfaces, and reliable systems—shaped
+              by curiosity for math, physics, and how things work under the
+              hood.
+            </p>
           </div>
 
-          {/* Right 4 Columns: Bio & Action Buttons */}
-          <div className="flex flex-col justify-between border-t border-[#E5E5E3] pt-7 lg:col-span-4 lg:border-t-0 lg:border-l lg:border-[#E5E5E3] lg:pt-0 lg:pl-8">
-            <p className="text-[16px] font-normal leading-[1.65] text-[#595D60] sm:text-[17px]">
-
-              Hi there I&apos;m a student building web systems and apps alongside diving into maths, physics, and other side rabbit holes that catch my curiosity.
-            </p>
-
+          {/* Right 4 Columns: Context & Actions */}
+          <div className="flex flex-col justify-between border-t border-[#E5E5E3] pt-7 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+            <p className="text-[15px] font-normal leading-[1.65] text-[#595D60] sm:text-[16px]">
+              Student and developer who learns best by building. I skip rote study in favor of shipping software and writing down what broke along the way. You probably will not catch me in an 8 a.m. lecture, but I am usually at my desk by 4 p.m. working through a problem.
+</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href="/project"
-                onClick={(e) => handleSmoothScroll(e, "#projects")}
-                className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#13221F] px-6 text-[14px] font-medium text-[#F8F6F1] transition-all hover:bg-[#233834]"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#13221F] px-6 text-[14px] font-medium text-[#F8F6F1] transition-colors hover:bg-[#233834] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40"
               >
-                <span>View Selected Work</span>
-                <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <span>See Projects</span>
+                <ArrowDownRight
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                />
               </Link>
 
               <Link
                 href="#about"
                 onClick={(e) => handleSmoothScroll(e, "#about")}
-                className="group inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#D4D4D2] bg-white/80 px-6 text-[14px] font-medium text-[#13221F] transition-colors hover:border-[#13221F] hover:bg-white"
+                className="group inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#D4D4D2] bg-white/80 px-6 text-[14px] font-medium text-[#13221F] transition-colors hover:border-[#13221F] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40"
               >
-                <span>About Me</span>
-                <ArrowUpRight className="h-4 w-4 text-[#595D60] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#13221F]" />
+                <span>More About Me</span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-4 w-4 text-[#595D60] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#13221F]"
+                />
               </Link>
             </div>
           </div>
