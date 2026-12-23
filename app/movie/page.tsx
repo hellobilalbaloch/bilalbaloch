@@ -41,6 +41,16 @@ const MOVIES: MovieEntry[] = [
     posterSrc:
       "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
   },
+  {
+    id: "avengers-doomsday",
+    year: "2026",
+    releaseYear: "2026",
+    title: "Avengers: Doomsday",
+    director: "Anthony Russo, Joe Russo",
+    genre: "Action · Sci-Fi",
+    note: "A multiversal collision where heroes from three worlds face an existential reckoning.",
+    posterSrc: "https://s3.amazonaws.com/nightjarprod/content/uploads/sites/261/2026/08/10104620/bh2OuKvq19jBHsloUVCfPSZZw81-scaled.jpg", 
+  },
 {
     id: "Angrezi Medium",
     year: "2026",
