@@ -41,6 +41,18 @@ const MOVIES: MovieEntry[] = [
     posterSrc:
       "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
   },
+{
+    id: "Angrezi Medium",
+    year: "2020",
+    releaseYear: "2020",
+    title: "Angrezi Medium",
+    director: "Homi Adajania",
+    genre: "Comedy · Drama",
+    note: "A humble sweet-shop owner from Udaipur goes to extraordinary lengths to fulfill his daughter's dream of studying in London, sparking a series of hilarious and heartwarming misadventures.",
+    posterSrc:
+      "https://www.google.com/search?client=ms-android-oppo-terr1-rso2&hs=m0tB&sca_esv=ae5c3902509b40ff&sxsrf=AKL5yDg8s45wYZusZXvKZ2may3k6TZgtug:1798033653888&udm=2&fbs=ACAhTvwdifjn2dKXmjtOfBxVFl_k7xB_bJXhWBZp-REbIUHBWIg8GSjBZ3dMYB4c0i9BkbFe6yDP1nhXUkJHtigGF2uR4xMwYwl616UNJUBvd5lCtDYukXIjBl-62KJFCanYF1Fhd0FYkDSg1GoZ03_MzahuDVQqSIz80fAfvCc2jroRRWLryuiYBt8XcfzMaLJWtYJ3QhBX&q=angrezi+medium&sa=X&sqi=2&ved=2ahUKEwjog--p1emYAxVT0gIHHcnQC84QtKgLegQIERAB#sv=CAMSZBoyKhBlLUQzNU51cjhKOWprSzlNMg5EMzVOdXI4Sjlqa0s5TToOMWxSamJWS2lRYnluSk0gBCokCg5uWjIxakhGVkJ4RmZWTRIQZS1EMzVOdXI4Sjlqa0s5TRgAMAFKBAgBEAIYByDN6PHiAUoIEAIYASACKAE",
+  },
+
   {
     id: "Project Hail Mary",
     year: "2026",
