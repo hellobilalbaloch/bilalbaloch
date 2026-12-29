@@ -8,6 +8,7 @@ import {
   BookOpen,
   ExternalLink,
   Film,
+  FolderGit2,
   GripVertical,
   Mail,
   Menu,
@@ -32,6 +33,7 @@ export interface NavItem {
 
 const DEFAULT_NAV_ITEMS: NavItem[] = [
   { id: "about", label: "About", href: "#about", icon: User },
+  { id: "projects", label: "Projects", href: "/project", icon: FolderGit2 },
   { id: "movies", label: "Movies", href: "/movie", icon: Film },
   { id: "music", label: "Music", href: "/music", icon: Music },
   { id: "books", label: "Books", href: "#books", icon: BookOpen },
@@ -46,7 +48,7 @@ const DEFAULT_NAV_ITEMS: NavItem[] = [
 ];
 
 const PENDING_HASH_KEY = "pendingScrollHash";
-const NAV_ORDER_KEY = "bilalNavbarOrderV2";
+const NAV_ORDER_KEY = "bilalNavbarOrderV3";
 
 function scrollToHashTarget(hash: string, headerOffset = 72) {
   const targetId = hash.startsWith("#") ? hash.slice(1) : hash;
