@@ -28,8 +28,7 @@ const ARTICLES: Article[] = [
     author: "Bilal Baloch",
     publishedAt: "1 Jan 2027",
     readTime: "6 min read",
-    // Add your blog image here, e.g. "/images/concepts-blog.jpg" or an external URL
-    coverSrc: "",
+    coverSrc: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1400&q=80",
   },
 ];
 
@@ -57,7 +56,14 @@ function ArticleCover({ title, categoryLabel, coverSrc }: { title: string; categ
 
   return (
     <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#E5E5E3] bg-white shadow-[0_6px_20px_rgba(19,34,31,0.05)] ring-1 ring-black/[0.03]">
-      <img src={coverSrc} alt={title} loading="lazy" decoding="async" onError={() => setImgError(true)} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+      <img
+        src={coverSrc}
+        alt={title}
+        loading="lazy"
+        decoding="async"
+        onError={() => setImgError(true)}
+        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+      />
     </div>
   );
 }
@@ -102,7 +108,7 @@ function ArticleReader({ article, onBack }: { article: Article; onBack: () => vo
           </header>
 
           {article.coverSrc && !imgError && (
-            <div className="mt-8 overflow-hidden rounded-2xl border border-[#E5E5E3] bg-white shadow-[0_10px_28px_rgba(19,34,31,0.06)]">
+            <figure className="mt-8 overflow-hidden rounded-2xl border border-[#E5E5E3] bg-white shadow-[0_10px_28px_rgba(19,34,31,0.06)]">
               <img
                 src={article.coverSrc}
                 alt={article.title}
@@ -110,7 +116,7 @@ function ArticleReader({ article, onBack }: { article: Article; onBack: () => vo
                 onError={() => setImgError(true)}
                 className="aspect-[16/9] w-full object-cover"
               />
-            </div>
+            </figure>
           )}
 
           <div className="mt-9 space-y-6 text-[16px] leading-[1.8] text-[#2B3331] sm:text-[17px]">
@@ -176,7 +182,7 @@ export default function BlogPage() {
 
         <div className="mt-12 max-w-2xl lg:mt-14">
           <h1 className={`${displayFont.className} text-[32px] font-medium leading-[1.12] tracking-[-0.03em] text-[#13221F] sm:text-[40px] lg:text-[44px]`}>
-            Notes &amp; <mark className="rounded-[2px] bg-[#FEF08A]/90 px-1.5 py-0.5 text-[#13221F]">articles.</mark>
+            Blogs &amp; <mark className="rounded-[2px] bg-[#FEF08A]/90 px-1.5 py-0.5 text-[#13221F]">articles.</mark>
           </h1>
           <p className="mt-2.5 text-[15px] text-[#595D60]">Honest writing on how to learn deeply, think clearly, and build real understanding.</p>
         </div>
