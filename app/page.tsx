@@ -4,7 +4,7 @@ import { HeroSection } from "./components/hero";
 import AboutSection from "./components/AboutSection";
 import BooksSection from "./components/BookSection";
 import ContactLinksSection from "./components/ContactLinksSection";
-import PrivacyPage from "./components/privacy";
+import Footer from "./components/Footer";
 
 export default function Home() {
   return (
@@ -14,7 +14,7 @@ export default function Home() {
       <AboutSection />
       <BooksSection />
       <ContactLinksSection />
-      <PrivacyPage />
+      <Footer/>
     </div>
   );
 }

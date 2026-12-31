@@ -1,5 +1,7 @@
-import React from "react";
-import { ArrowUpRight, Mail } from "lucide-react";
+"use client";
+
+import React, { useState } from "react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
 const displayFont = Plus_Jakarta_Sans({
@@ -18,24 +20,41 @@ const ELSEWHERE_LINKS = [
 ];
 
 export function ContactLinksSection() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Ignore clipboard permission errors
+    }
+  };
+
   return (
     <section
       id="contact"
-      className="w-full border-b border-[#E5E5E3] bg-[#F8F6F1] py-20 sm:py-24 lg:py-28"
+      className="relative w-full scroll-mt-20 overflow-hidden border-b border-[#E5E5E3] bg-[#F8F6F1] py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#486851]/[0.05] blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         {/* Section Header Line */}
-        <div className="flex items-center justify-between border-b border-[#E5E5E3] pb-4">
-          <div className="inline-flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E3] pb-4">
+          <div className="inline-flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-[#13221F]"
+              className="h-2.5 w-2.5 rounded-full bg-[#13221F]"
             />
-            <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#595D60]">
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#595D60]">
               Contact
             </span>
           </div>
-          <span className="text-xs font-medium tracking-[0.06em] text-[#6E7275]">
+          <span className="rounded-full border border-[#E5E5E3] bg-white/75 px-3 py-1 text-xs font-medium tracking-[0.06em] text-[#595D60]">
             Hyderabad, PK
           </span>
         </div>
@@ -48,7 +67,7 @@ export function ContactLinksSection() {
               className={`${displayFont.className} text-[32px] font-medium leading-[1.12] tracking-[-0.03em] text-[#13221F] sm:text-[40px] lg:text-[44px]`}
             >
               Get in{" "}
-              <mark className="rounded-[2px] bg-[#FEF08A] px-1.5 py-0.5 text-[#13221F]">
+              <mark className="rounded-[2px] bg-[#FEF08A]/90 px-1.5 py-0.5 text-[#13221F]">
                 touch
               </mark>
             </h2>
@@ -65,16 +84,43 @@ export function ContactLinksSection() {
               <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6E7275]">
                 Email
               </p>
-              <a
-                href={`mailto:${EMAIL}?subject=Hello`}
-                className="group mt-2 inline-flex items-center gap-2 text-[20px] font-medium tracking-[-0.02em] text-[#13221F] underline decoration-[#13221F]/25 underline-offset-4 transition-colors hover:decoration-[#13221F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40 sm:text-[22px]"
-              >
-                <Mail
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-[#595D60] transition-colors group-hover:text-[#13221F]"
-                />
-                <span>{EMAIL}</span>
-              </a>
+              <div className="mt-2.5 flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${EMAIL}?subject=Hello`}
+                  className="group inline-flex items-center gap-2 text-[19px] font-medium tracking-[-0.02em] text-[#13221F] underline decoration-[#486851]/45 underline-offset-4 transition-colors hover:text-[#486851] hover:decoration-[#486851] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40 sm:text-[22px]"
+                >
+                  <Mail
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-[#486851] transition-transform duration-200 group-hover:scale-105"
+                  />
+                  <span>{EMAIL}</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E3] bg-white/85 px-3 py-1.5 text-xs font-medium text-[#13221F] transition-all hover:border-[#13221F]/30 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40"
+                >
+                  {copied ? (
+                    <>
+                      <Check
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 text-[#486851]"
+                      />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 text-[#595D60]"
+                      />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
               <p className="mt-2 text-[14px] text-[#595D60]">
                 Based in Hyderabad, Sindh, Pakistan.
               </p>
@@ -92,7 +138,7 @@ export function ContactLinksSection() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#13221F] transition-colors hover:text-[#233834] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40"
+                      className="group inline-flex items-center gap-2 rounded-lg border border-[#E5E5E3] bg-white/75 px-3.5 py-2 text-[14.5px] font-medium text-[#13221F] transition-all hover:-translate-y-0.5 hover:border-[#13221F]/25 hover:bg-white hover:shadow-[0_6px_18px_rgba(19,34,31,0.05)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40"
                     >
                       <span>{link.label}</span>
                       <span className="font-normal text-[#595D60]">

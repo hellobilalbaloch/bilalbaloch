@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { BookOpen } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
 const displayFont = Plus_Jakarta_Sans({
@@ -21,6 +21,7 @@ interface BookEntry {
   author: string;
   note: string;
   coverSrc?: string;
+  amazonUrl: string;
 }
 
 const STATUS_CONFIG: Record<
@@ -33,18 +34,18 @@ const STATUS_CONFIG: Record<
 > = {
   reading: {
     label: "Reading",
-    dotClass: "bg-[#15803D]",
-    badgeClass: "border-[#BBF7D0] bg-[#F0FDF4] text-[#166534]",
+    dotClass: "bg-[#486851]",
+    badgeClass: "border-[#486851]/25 bg-[#486851]/10 text-[#13221F]",
   },
   read: {
     label: "Read",
     dotClass: "bg-[#13221F]",
-    badgeClass: "border-[#E5E5E3] bg-white text-[#13221F]",
+    badgeClass: "border-[#13221F]/15 bg-white text-[#13221F]",
   },
   "will-read": {
     label: "Will Read",
-    dotClass: "bg-[#CA8A04]",
-    badgeClass: "border-[#FDE047] bg-[#FEFCE8] text-[#854D0E]",
+    dotClass: "bg-[#D4AF37]",
+    badgeClass: "border-[#D4AF37]/35 bg-[#FEF08A]/35 text-[#13221F]",
   },
 };
 
@@ -66,6 +67,7 @@ const BOOKS: BookEntry[] = [
     note: "Worked through functions, graphs, trigonometry, and analytic problem sets to build steady mathematical fluency.",
     coverSrc:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFOugQ8Cgcvd5w-cYfm3D4OTW2i3cUgjTlyC7WHNl7k98Od-9wTh_uEY6v&s=10",
+    amazonUrl: "https://www.amazon.com/s?k=Precalculus+Michael+Sullivan",
   },
   {
     id: "basic-mathematics-lang",
@@ -77,6 +79,7 @@ const BOOKS: BookEntry[] = [
     note: "Focused on core algebraic structure, geometry, and clear reasoning from foundational definitions.",
     coverSrc:
       "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1388746522i/79781.jpg",
+    amazonUrl: "https://www.amazon.com/s?k=Basic+Mathematics+Serge+Lang",
   },
   {
     id: "the-war-of-art-pressfield",
@@ -88,6 +91,7 @@ const BOOKS: BookEntry[] = [
     note: "Examining how internal resistance shows up as procrastination and distraction, and building the habit of sitting down to do the work anyway.",
     coverSrc:
       "https://book-shelf.pk/cdn/shop/products/the-war-of-art-by-steven-pressfield-bookshelfpk-pakistan-6107992.jpg?v=1763059911",
+    amazonUrl: "https://www.amazon.com/s?k=The+War+of+Art+Steven+Pressfield",
   },
   {
     id: "ace-geometry-needham",
@@ -99,6 +103,8 @@ const BOOKS: BookEntry[] = [
     note: "Queued up for a clean visual review of proofs, angles, triangles, and geometric rules alongside denser math texts.",
     coverSrc:
       "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1590954263i/49151025.jpg",
+    amazonUrl:
+      "https://www.amazon.com/s?k=Everything+You+Need+to+Ace+Geometry+Christy+Needham",
   },
 ];
 
@@ -131,12 +137,12 @@ function BookCover({
 
   if (!coverSrc || imgError) {
     return (
-      <div className="flex aspect-[2/3] w-full flex-col justify-between rounded-lg border border-[#E5E5E3] bg-white p-3.5 text-[#13221F] shadow-[0_4px_16px_rgba(19,34,31,0.04)]">
+      <div className="flex aspect-[2/3] w-full flex-col justify-between rounded-xl border border-[#E5E5E3] bg-white p-3.5 text-[#13221F] shadow-[0_6px_20px_rgba(19,34,31,0.05)]">
         <div className="flex items-center justify-between border-b border-[#E5E5E3] pb-2">
           <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#6E7275]">
             Book
           </span>
-          <BookOpen aria-hidden="true" className="h-3.5 w-3.5 text-[#595D60]" />
+          <BookOpen aria-hidden="true" className="h-3.5 w-3.5 text-[#486851]" />
         </div>
 
         <div className="my-auto py-2">
@@ -153,7 +159,7 @@ function BookCover({
         <div className="border-t border-[#E5E5E3] pt-2">
           <span
             aria-hidden="true"
-            className="block h-1 w-7 rounded-full bg-[#FEF08A]"
+            className="block h-1 w-7 rounded-full bg-[#D4AF37]"
           />
         </div>
       </div>
@@ -161,7 +167,7 @@ function BookCover({
   }
 
   return (
-    <div className="group aspect-[2/3] w-full overflow-hidden rounded-lg border border-[#E5E5E3] bg-white shadow-[0_4px_16px_rgba(19,34,31,0.04)] transition-transform duration-200 hover:-translate-y-0.5">
+    <div className="aspect-[2/3] w-full overflow-hidden rounded-xl border border-[#E5E5E3] bg-white shadow-[0_6px_20px_rgba(19,34,31,0.05)] ring-1 ring-black/[0.03] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_14px_28px_rgba(19,34,31,0.1)]">
       <img
         src={coverSrc}
         alt={`${title} by ${author}`}
@@ -169,7 +175,7 @@ function BookCover({
         decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
-        className="h-full w-full object-cover"
+        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
       />
     </div>
   );
@@ -177,6 +183,16 @@ function BookCover({
 
 export function BooksSection() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("all");
+
+  const statusCounts = useMemo(() => {
+    return BOOKS.reduce(
+      (acc, book) => {
+        acc[book.status] += 1;
+        return acc;
+      },
+      { reading: 0, read: 0, "will-read": 0 } as Record<ReadingStatus, number>
+    );
+  }, []);
 
   const filteredBooks = useMemo(() => {
     if (activeFilter === "all") return BOOKS;
@@ -186,21 +202,26 @@ export function BooksSection() {
   return (
     <section
       id="books"
-      className="w-full border-b border-[#E5E5E3] bg-[#F8F6F1] py-20 sm:py-24 lg:py-28"
+      className="relative w-full scroll-mt-20 overflow-hidden border-b border-[#E5E5E3] bg-[#F8F6F1] py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#486851]/[0.05] blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         {/* Section Header Line */}
-        <div className="flex items-center justify-between border-b border-[#E5E5E3] pb-4">
-          <div className="inline-flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E3] pb-4">
+          <div className="inline-flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-[#13221F]"
+              className="h-2.5 w-2.5 rounded-full bg-[#13221F]"
             />
-            <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#595D60]">
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#595D60]">
               Books
             </span>
           </div>
-          <span className="text-xs font-medium tracking-[0.06em] text-[#6E7275]">
+          <span className="rounded-full border border-[#E5E5E3] bg-white/75 px-3 py-1 text-xs font-medium tracking-[0.06em] text-[#595D60]">
             Reading Log ({BOOKS.length})
           </span>
         </div>
@@ -211,7 +232,10 @@ export function BooksSection() {
             <h2
               className={`${displayFont.className} text-[32px] font-medium leading-[1.12] tracking-[-0.03em] text-[#13221F] sm:text-[40px] lg:text-[44px]`}
             >
-              Books I&apos;ve read.
+              Books I&apos;ve{" "}
+              <mark className="rounded-[2px] bg-[#FEF08A]/90 px-1.5 py-0.5 text-[#13221F]">
+                read.
+              </mark>
             </h2>
             <p className="mt-2.5 text-[15px] text-[#595D60]">
               Math foundations, practical habits, and notes on what I&apos;m
@@ -222,23 +246,33 @@ export function BooksSection() {
           <div
             role="group"
             aria-label="Filter books by reading status"
-            className="inline-flex flex-wrap items-center gap-1.5"
+            className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-[#E5E5E3] bg-white/70 p-1 backdrop-blur-xs"
           >
             {FILTER_OPTIONS.map((opt) => {
               const selected = activeFilter === opt.key;
+              const count =
+                opt.key === "all" ? BOOKS.length : statusCounts[opt.key];
+
               return (
                 <button
                   key={opt.key}
                   type="button"
                   onClick={() => setActiveFilter(opt.key)}
                   aria-pressed={selected}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40 ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40 ${
                     selected
-                      ? "bg-[#13221F] text-[#F8F6F1]"
-                      : "border border-[#E5E5E3] bg-white text-[#595D60] hover:border-[#13221F]/40 hover:text-[#13221F]"
+                      ? "bg-[#13221F] text-[#F8F6F1] shadow-[0_2px_8px_rgba(19,34,31,0.14)]"
+                      : "text-[#595D60] hover:bg-white hover:text-[#13221F]"
                   }`}
                 >
-                  {opt.label}
+                  <span>{opt.label}</span>
+                  <span
+                    className={`text-[10px] tabular-nums ${
+                      selected ? "text-[#F8F6F1]/70" : "text-[#6E7275]"
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
@@ -247,7 +281,7 @@ export function BooksSection() {
 
         {/* Timeline Reading List */}
         {filteredBooks.length === 0 ? (
-          <div className="mt-12 rounded-xl border border-[#E5E5E3] bg-white/70 px-6 py-12 text-center lg:mt-14">
+          <div className="mt-12 rounded-xl border border-[#E5E5E3] bg-white/75 px-6 py-12 text-center lg:mt-14">
             <p className="text-sm font-medium text-[#13221F]">
               No books in this status yet.
             </p>
@@ -268,7 +302,7 @@ export function BooksSection() {
               return (
                 <article
                   key={book.id}
-                  className="grid grid-cols-1 gap-5 py-8 sm:grid-cols-12 sm:items-start sm:gap-6 lg:py-9"
+                  className="group grid grid-cols-1 gap-5 rounded-xl px-2 py-8 transition-colors hover:bg-white/55 sm:grid-cols-12 sm:items-start sm:gap-6 sm:px-3 lg:py-9"
                 >
                   {/* Left Year Column with Vertical Hairline */}
                   <div className="sm:col-span-2">
@@ -279,7 +313,7 @@ export function BooksSection() {
                         </span>
                         <span
                           aria-hidden="true"
-                          className="hidden w-[1.5px] bg-[#D4D4D2] sm:block"
+                          className="hidden w-[1.5px] bg-[#486851]/45 sm:block"
                         />
                       </div>
                     ) : (
@@ -301,13 +335,13 @@ export function BooksSection() {
                     />
                   </div>
 
-                  {/* Metadata, Status, Title, Author & Note */}
+                  {/* Metadata, Status, Title, Author, Note & Amazon Link */}
                   <div className="sm:col-span-8 sm:pl-2">
                     <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#6E7275]">
                       <div className="flex items-center gap-2">
                         <span
                           aria-hidden="true"
-                          className="h-3 w-[1.5px] bg-[#A3A7AA]"
+                          className="h-3 w-[1.5px] bg-[#486851]/50"
                         />
                         <span>{book.readDate}</span>
                       </div>
@@ -315,7 +349,7 @@ export function BooksSection() {
                     </div>
 
                     <h3
-                      className={`${displayFont.className} mt-2.5 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#13221F] sm:text-[22px]`}
+                      className={`${displayFont.className} mt-2.5 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#13221F] transition-colors group-hover:text-[#486851] sm:text-[22px]`}
                     >
                       {book.title}
                     </h3>
@@ -327,6 +361,18 @@ export function BooksSection() {
                     <p className="mt-3 max-w-2xl text-[14px] leading-[1.65] text-[#4A4F52] sm:text-[15px]">
                       {book.note}
                     </p>
+
+                    <div className="mt-4">
+                      <a
+                        href={book.amazonUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E3] bg-white px-3.5 py-1.5 text-xs font-medium text-[#13221F] transition-colors hover:border-[#13221F] hover:bg-[#13221F] hover:text-[#F8F6F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40"
+                      >
+                        <span>Buy on Amazon</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
                 </article>
               );
