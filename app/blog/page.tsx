@@ -16,8 +16,7 @@ interface Article {
   subtitle: string;
   excerpt: string;
   author: string;
-  publishedAt: string;
-  readTime: string;
+  publishedLabel: string;
   coverSrc?: string;
 }
 
@@ -31,8 +30,7 @@ const ARTICLES: Article[] = [
     excerpt:
       "When you memorize a formula or a definition, you borrow an answer. When you understand the concept, you can rebuild the answer from scratch whenever you need it.",
     author: "Bilal Baloch",
-    publishedAt: "1 Jan 2027",
-    readTime: "6 min read",
+    publishedLabel: "Published on January 1",
     coverSrc:
       "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1400&q=80",
   },
@@ -79,7 +77,6 @@ function ArticleReader({
   return (
     <main className="min-h-screen w-full bg-[#F8F6F1] py-8 sm:py-12 lg:py-16">
       <div className="mx-auto max-w-[680px] px-5 sm:px-6">
-        {/* Top bar: back arrow + bookmark button */}
         <div className="flex items-center justify-between">
           <button
             type="button"
@@ -98,11 +95,7 @@ function ArticleReader({
             onClick={() => setSaved((prev) => !prev)}
             aria-pressed={saved}
             aria-label={saved ? "Remove bookmark" : "Bookmark article"}
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40 ${
-              saved
-                ? "bg-[#13221F] text-[#F8F6F1]"
-                : "bg-[#13221F] text-[#F8F6F1] hover:bg-[#2B3331]"
-            }`}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#13221F] text-[#F8F6F1] transition-colors hover:bg-[#2B3331] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40"
           >
             <Bookmark
               className={`h-4 w-4 ${saved ? "fill-current" : ""}`}
@@ -112,7 +105,6 @@ function ArticleReader({
         </div>
 
         <article className="mt-6">
-          {/* Rounded cover image */}
           {article.coverSrc && !imgError ? (
             <figure className="overflow-hidden rounded-2xl bg-[#E5E5E3]">
               <img
@@ -129,10 +121,9 @@ function ArticleReader({
             </div>
           )}
 
-          {/* Metadata + title */}
           <header className="mt-6">
-            <p className="text-xs font-medium text-[#6E7275] tabular-nums">
-              {article.publishedAt} · {article.readTime} · {article.author}
+            <p className="text-xs font-medium text-[#6E7275]">
+              {article.publishedLabel}
             </p>
             <h1
               className={`${displayFont.className} mt-2.5 text-[28px] font-bold leading-[1.18] tracking-[-0.025em] text-[#13221F] sm:text-[34px]`}
@@ -141,7 +132,6 @@ function ArticleReader({
             </h1>
           </header>
 
-          {/* Plain-text article paragraphs */}
           <div className="mt-5 space-y-5 text-[15px] leading-[1.72] text-[#595D60] sm:text-[16px]">
             <p>
               Most of us were taught to study the same way: read the page,
@@ -260,7 +250,6 @@ function ArticleReader({
             )}
           </div>
 
-          {/* Full-width dark Read More / Show Less CTA */}
           <div className="mt-8 pb-6">
             <button
               type="button"
@@ -338,8 +327,8 @@ export default function BlogPage() {
                 </div>
               )}
 
-              <p className="mt-5 text-xs font-medium text-[#6E7275] tabular-nums">
-                {article.publishedAt} · {article.readTime}
+              <p className="mt-5 text-xs font-medium text-[#6E7275]">
+                {article.publishedLabel}
               </p>
 
               <h1
