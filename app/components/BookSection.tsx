@@ -243,39 +243,41 @@ export function BooksSection() {
             </p>
           </div>
 
-          <div
-            role="group"
-            aria-label="Filter books by reading status"
-            className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-[#E5E5E3] bg-white/70 p-1 backdrop-blur-xs"
-          >
-            {FILTER_OPTIONS.map((opt) => {
-              const selected = activeFilter === opt.key;
-              const count =
-                opt.key === "all" ? BOOKS.length : statusCounts[opt.key];
+          <div className="w-full sm:w-auto sm:shrink-0">
+            <div
+              role="group"
+              aria-label="Filter books by reading status"
+              className="flex w-full items-center gap-1 overflow-x-auto rounded-full border border-[#E5E5E3] bg-white/70 p-1 backdrop-blur-xs [scrollbar-width:none] sm:inline-flex sm:w-auto sm:gap-1.5 [&::-webkit-scrollbar]:hidden"
+            >
+              {FILTER_OPTIONS.map((opt) => {
+                const selected = activeFilter === opt.key;
+                const count =
+                  opt.key === "all" ? BOOKS.length : statusCounts[opt.key];
 
-              return (
-                <button
-                  key={opt.key}
-                  type="button"
-                  onClick={() => setActiveFilter(opt.key)}
-                  aria-pressed={selected}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40 ${
-                    selected
-                      ? "bg-[#13221F] text-[#F8F6F1] shadow-[0_2px_8px_rgba(19,34,31,0.14)]"
-                      : "text-[#595D60] hover:bg-white hover:text-[#13221F]"
-                  }`}
-                >
-                  <span>{opt.label}</span>
-                  <span
-                    className={`text-[10px] tabular-nums ${
-                      selected ? "text-[#F8F6F1]/70" : "text-[#6E7275]"
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    onClick={() => setActiveFilter(opt.key)}
+                    aria-pressed={selected}
+                    className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40 sm:px-3.5 ${
+                      selected
+                        ? "bg-[#13221F] text-[#F8F6F1] shadow-[0_2px_8px_rgba(19,34,31,0.14)]"
+                        : "text-[#595D60] hover:bg-white hover:text-[#13221F]"
                     }`}
                   >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
+                    <span>{opt.label}</span>
+                    <span
+                      className={`text-[10px] tabular-nums ${
+                        selected ? "text-[#F8F6F1]/70" : "text-[#6E7275]"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
