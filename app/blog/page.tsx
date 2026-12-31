@@ -32,6 +32,33 @@ const ARTICLES: Article[] = [
   },
 ];
 
+function resetPageScroll() {
+  if (typeof window === "undefined") return;
+  const html = document.documentElement;
+  const body = document.body;
+
+  html.style.overflow = "";
+  html.style.overflowY = "";
+  html.style.height = "";
+  body.style.overflow = "";
+  body.style.overflowY = "";
+  body.style.height = "";
+  body.style.position = "";
+  body.style.top = "";
+  body.style.width = "";
+
+  const prevBehavior = html.style.scrollBehavior;
+  html.style.scrollBehavior = "auto";
+  window.scrollTo(0, 0);
+  html.scrollTop = 0;
+  body.scrollTop = 0;
+
+  requestAnimationFrame(() => {
+    window.scrollTo(0, 0);
+    html.style.scrollBehavior = prevBehavior;
+  });
+}
+
 function ArticleCover({ title, categoryLabel, coverSrc }: { title: string; categoryLabel: string; coverSrc?: string }) {
   const [imgError, setImgError] = useState(false);
 
@@ -161,16 +188,14 @@ export default function BlogPage() {
   const [openArticleId, setOpenArticleId] = useState<string | null>(null);
 
   useEffect(() => {
-    document.documentElement.style.overflow = "";
-    document.body.style.overflow = "";
+    resetPageScroll();
     return () => {
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
+      resetPageScroll();
     };
   }, []);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
+    resetPageScroll();
   }, [openArticleId]);
 
   const openArticle = useMemo(
