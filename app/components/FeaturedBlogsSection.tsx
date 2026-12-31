@@ -14,17 +14,26 @@ interface FeaturedBlog {
   id: string;
   label: string;
   title: string;
-  publishedAt: string;
+  publishedLabel: string;
   href: string;
   coverSrc?: string;
 }
 
 const LATEST_BLOGS: FeaturedBlog[] = [
   {
+    id: "why-learn-things-outside-the-box",
+    label: "Exploration",
+    title: "Why Learn Things That Don't Seem to Make Sense?",
+    publishedLabel: "Published on January 1",
+    href: "/blog",
+    coverSrc:
+      "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=800&q=80",
+  },
+  {
     id: "concepts-are-stronger",
     label: "Learning",
     title: "Concepts Are Stronger: The Only Way You Should Study Anything",
-    publishedAt: "1 Jan 2027",
+    publishedLabel: "Published on January 1",
     href: "/blog",
     coverSrc:
       "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80",
@@ -95,7 +104,7 @@ export default function FeaturedBlogsSection() {
 
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6E7275]">
-                  {blog.label} · {blog.publishedAt}
+                  {blog.label} · {blog.publishedLabel}
                 </p>
                 <h3
                   className={`${displayFont.className} mt-1.5 text-[18px] font-bold leading-[1.28] tracking-[-0.02em] text-[#13221F] transition-colors group-hover:text-[#486851] sm:text-[22px]`}
