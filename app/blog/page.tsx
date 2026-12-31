@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { ArrowUpRight, BookOpen, Clock } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookOpen, Clock } from "lucide-react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
 const displayFont = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600", "700"] });
@@ -62,14 +62,30 @@ function ArticleCover({ title, categoryLabel, coverSrc }: { title: string; categ
   );
 }
 
-function ArticleReader({ article }: { article: Article }) {
+function ArticleReader({ article, onBack }: { article: Article; onBack: () => void }) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <main className="relative min-h-screen w-full bg-[#F8F6F1] py-14 sm:py-20 lg:py-24">
+    <main className="relative min-h-screen w-full bg-[#F8F6F1] py-12 sm:py-18 lg:py-24">
       <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#486851]/[0.05] blur-3xl" />
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <article className="mx-auto max-w-[68ch]">
+          <div className="mb-8 flex items-center justify-between border-b border-[#E5E5E3] pb-4">
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label="Back to blogs"
+              className="group inline-flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E5E3] bg-white text-[#13221F] transition-colors group-hover:border-[#13221F] group-hover:bg-[#13221F] group-hover:text-[#F8F6F1]">
+                <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden="true" />
+              </span>
+              <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#595D60] transition-colors group-hover:text-[#13221F]">
+                Blogs
+              </span>
+            </button>
+          </div>
+
           <header>
             <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#595D60]">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#486851]/25 bg-[#486851]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#13221F]">
@@ -146,7 +162,14 @@ export default function BlogPage() {
     [openArticleId]
   );
 
-  if (openArticle) return <ArticleReader article={openArticle} />;
+  if (openArticle) {
+    return (
+      <ArticleReader
+        article={openArticle}
+        onBack={() => setOpenArticleId(null)}
+      />
+    );
+  }
 
   return (
     <section id="blog" className="relative min-h-screen w-full overflow-hidden bg-[#F8F6F1] py-20 sm:py-24 lg:py-28">
