@@ -1,17 +1,13 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { ArrowLeft, ArrowUpRight, BookOpen, Check, Clock, Link2 } from "lucide-react";
+import { ArrowUpRight, BookOpen, Clock } from "lucide-react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
 const displayFont = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600", "700"] });
 
-type ArticleCategory = "learning" | "thinking" | "math";
-type FilterOption = "all" | ArticleCategory;
-
 interface Article {
   id: string;
-  category: ArticleCategory;
   categoryLabel: string;
   title: string;
   subtitle: string;
@@ -22,17 +18,9 @@ interface Article {
   coverSrc?: string;
 }
 
-const FILTER_OPTIONS: { key: FilterOption; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "learning", label: "Learning" },
-  { key: "thinking", label: "Thinking" },
-  { key: "math", label: "Math" },
-];
-
 const ARTICLES: Article[] = [
   {
     id: "concepts-are-stronger",
-    category: "learning",
     categoryLabel: "Learning",
     title: "Concepts Are Stronger: The Only Way You Should Study Anything",
     subtitle: "Why understanding the root idea outlasts cramming—and how memorization quietly fools us into thinking we know something.",
@@ -40,6 +28,8 @@ const ARTICLES: Article[] = [
     author: "Bilal Baloch",
     publishedAt: "Jan 1, 2027",
     readTime: "6 min read",
+    // Add your blog image here, e.g. "/images/concepts-blog.jpg" or an external URL
+    coverSrc: "",
   },
 ];
 
@@ -72,33 +62,14 @@ function ArticleCover({ title, categoryLabel, coverSrc }: { title: string; categ
   );
 }
 
-function ArticleReader({ article, onBack }: { article: Article; onBack: () => void }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyLink = () => {
-    if (typeof window !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href).catch(() => {});
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
+function ArticleReader({ article }: { article: Article }) {
+  const [imgError, setImgError] = useState(false);
 
   return (
-    <main className="relative min-h-screen w-full bg-[#F8F6F1] py-12 sm:py-16 lg:py-20">
+    <main className="relative min-h-screen w-full bg-[#F8F6F1] py-14 sm:py-20 lg:py-24">
       <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#486851]/[0.05] blur-3xl" />
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E3] pb-5">
-          <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-full border border-[#E5E5E3] bg-white px-4 py-2 text-xs font-medium text-[#13221F] transition-colors hover:border-[#13221F] hover:bg-[#13221F] hover:text-[#F8F6F1]">
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Back to Articles</span>
-          </button>
-          <button type="button" onClick={handleCopyLink} className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E3] bg-white/80 px-3.5 py-2 text-xs font-medium text-[#595D60] transition-colors hover:border-[#13221F]/30 hover:text-[#13221F]">
-            {copied ? <Check className="h-3.5 w-3.5 text-[#486851]" aria-hidden="true" /> : <Link2 className="h-3.5 w-3.5" aria-hidden="true" />}
-            <span>{copied ? "Link copied" : "Copy link"}</span>
-          </button>
-        </div>
-
-        <article className="mx-auto mt-10 max-w-[68ch] sm:mt-14">
+        <article className="mx-auto max-w-[68ch]">
           <header>
             <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#595D60]">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#486851]/25 bg-[#486851]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#13221F]">
@@ -122,6 +93,18 @@ function ArticleReader({ article, onBack }: { article: Article; onBack: () => vo
               </div>
             </div>
           </header>
+
+          {article.coverSrc && !imgError && (
+            <div className="mt-8 overflow-hidden rounded-2xl border border-[#E5E5E3] bg-white shadow-[0_10px_28px_rgba(19,34,31,0.06)]">
+              <img
+                src={article.coverSrc}
+                alt={article.title}
+                decoding="async"
+                onError={() => setImgError(true)}
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </div>
+          )}
 
           <div className="mt-9 space-y-6 text-[16px] leading-[1.8] text-[#2B3331] sm:text-[17px]">
             <p>Most of us were taught to study the same way: read the page, highlight half of it, repeat the definition until it sounds familiar, and hope it stays in your head until the exam is over. It feels productive while you&apos;re doing it. You close the book thinking, <em>&ldquo;Yeah, I know this.&rdquo;</em></p>
@@ -149,14 +132,6 @@ function ArticleReader({ article, onBack }: { article: Article; onBack: () => vo
             <p>A simple rule I use is this: if you can&apos;t explain a topic simply—without leaning on fancy words or memorized lines—you don&apos;t know it yet. Go back to the foundation, find the missing link, and build it up properly.</p>
             <p>It takes more honesty up front, because you have to admit when you&apos;re just recognizing words instead of truly understanding them. But once you switch from memorizing answers to building concepts, studying stops feeling like a fragile guessing game. It becomes solid ground.</p>
           </div>
-
-          <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E3] pt-6">
-            <p className="text-xs font-medium text-[#595D60]">Written by <span className="text-[#13221F]">{article.author}</span></p>
-            <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-full border border-[#E5E5E3] bg-white px-4 py-2 text-xs font-medium text-[#13221F] transition-colors hover:border-[#13221F] hover:bg-[#13221F] hover:text-[#F8F6F1]">
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>All Articles</span>
-            </button>
-          </div>
         </article>
       </div>
     </main>
@@ -164,20 +139,14 @@ function ArticleReader({ article, onBack }: { article: Article; onBack: () => vo
 }
 
 export default function BlogPage() {
-  const [activeFilter, setActiveFilter] = useState<FilterOption>("all");
   const [openArticleId, setOpenArticleId] = useState<string | null>(null);
 
-  const categoryCounts = useMemo(
-    () => ARTICLES.reduce((acc, a) => ({ ...acc, [a.category]: acc[a.category] + 1 }), { learning: 0, thinking: 0, math: 0 }),
-    []
+  const openArticle = useMemo(
+    () => ARTICLES.find((a) => a.id === openArticleId) ?? null,
+    [openArticleId]
   );
-  const filteredArticles = useMemo(
-    () => (activeFilter === "all" ? ARTICLES : ARTICLES.filter((a) => a.category === activeFilter)),
-    [activeFilter]
-  );
-  const openArticle = useMemo(() => ARTICLES.find((a) => a.id === openArticleId) ?? null, [openArticleId]);
 
-  if (openArticle) return <ArticleReader article={openArticle} onBack={() => setOpenArticleId(null)} />;
+  if (openArticle) return <ArticleReader article={openArticle} />;
 
   return (
     <section id="blog" className="relative min-h-screen w-full overflow-hidden bg-[#F8F6F1] py-20 sm:py-24 lg:py-28">
@@ -191,65 +160,42 @@ export default function BlogPage() {
           <span className="rounded-full border border-[#E5E5E3] bg-white/75 px-3 py-1 text-xs font-medium tracking-[0.06em] text-[#595D60] tabular-nums">Articles ({ARTICLES.length})</span>
         </div>
 
-        <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:mt-14">
-          <div className="max-w-2xl">
-            <h1 className={`${displayFont.className} text-[32px] font-medium leading-[1.12] tracking-[-0.03em] text-[#13221F] sm:text-[40px] lg:text-[44px]`}>
-              Notes &amp; <mark className="rounded-[2px] bg-[#FEF08A]/90 px-1.5 py-0.5 text-[#13221F]">articles.</mark>
-            </h1>
-            <p className="mt-2.5 text-[15px] text-[#595D60]">Honest writing on how to learn deeply, think clearly, and build real understanding.</p>
-          </div>
-          <div className="w-full sm:w-auto sm:shrink-0">
-            <div role="group" aria-label="Filter articles by topic" className="flex w-full items-center gap-1 overflow-x-auto rounded-full border border-[#E5E5E3] bg-white/70 p-1 backdrop-blur-xs [scrollbar-width:none] sm:inline-flex sm:w-auto sm:gap-1.5 [&::-webkit-scrollbar]:hidden">
-              {FILTER_OPTIONS.map((opt) => {
-                const selected = activeFilter === opt.key;
-                const count = opt.key === "all" ? ARTICLES.length : categoryCounts[opt.key];
-                return (
-                  <button key={opt.key} type="button" onClick={() => setActiveFilter(opt.key)} aria-pressed={selected} className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-all sm:px-3.5 ${selected ? "bg-[#13221F] text-[#F8F6F1] shadow-[0_2px_8px_rgba(19,34,31,0.14)]" : "text-[#595D60] hover:bg-white hover:text-[#13221F]"}`}>
-                    <span>{opt.label}</span>
-                    <span className={`text-[10px] tabular-nums ${selected ? "text-[#F8F6F1]/70" : "text-[#6E7275]"}`}>{count}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+        <div className="mt-12 max-w-2xl lg:mt-14">
+          <h1 className={`${displayFont.className} text-[32px] font-medium leading-[1.12] tracking-[-0.03em] text-[#13221F] sm:text-[40px] lg:text-[44px]`}>
+            Notes &amp; <mark className="rounded-[2px] bg-[#FEF08A]/90 px-1.5 py-0.5 text-[#13221F]">articles.</mark>
+          </h1>
+          <p className="mt-2.5 text-[15px] text-[#595D60]">Honest writing on how to learn deeply, think clearly, and build real understanding.</p>
         </div>
 
-        {filteredArticles.length === 0 ? (
-          <div className="mt-12 rounded-xl border border-[#E5E5E3] bg-white/75 px-6 py-12 text-center lg:mt-14">
-            <p className="text-sm font-medium text-[#13221F]">No articles in this topic yet.</p>
-            <button type="button" onClick={() => setActiveFilter("all")} className="mt-3 text-xs font-medium text-[#595D60] underline underline-offset-4 hover:text-[#13221F]">Show all articles</button>
-          </div>
-        ) : (
-          <div className="mt-12 lg:mt-14">
-            {filteredArticles.map((article) => (
-              <article key={article.id} onClick={() => setOpenArticleId(article.id)} className="group grid cursor-pointer grid-cols-1 gap-6 rounded-2xl border border-[#E5E5E3] bg-white/70 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#13221F]/25 hover:bg-white hover:shadow-[0_12px_32px_rgba(19,34,31,0.06)] sm:p-7 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-8">
-                <div className="lg:col-span-5">
-                  <ArticleCover title={article.title} categoryLabel={article.categoryLabel} coverSrc={article.coverSrc} />
+        <div className="mt-12 lg:mt-14">
+          {ARTICLES.map((article) => (
+            <article key={article.id} onClick={() => setOpenArticleId(article.id)} className="group grid cursor-pointer grid-cols-1 gap-6 rounded-2xl border border-[#E5E5E3] bg-white/70 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#13221F]/25 hover:bg-white hover:shadow-[0_12px_32px_rgba(19,34,31,0.06)] sm:p-7 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-8">
+              <div className="lg:col-span-5">
+                <ArticleCover title={article.title} categoryLabel={article.categoryLabel} coverSrc={article.coverSrc} />
+              </div>
+              <div className="lg:col-span-7">
+                <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#6E7275]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#486851]/25 bg-[#486851]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#13221F]">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#486851]" />
+                    {article.categoryLabel}
+                  </span>
+                  <span className="tabular-nums">{article.publishedAt}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="inline-flex items-center gap-1 tabular-nums"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{article.readTime}</span>
                 </div>
-                <div className="lg:col-span-7">
-                  <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#6E7275]">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#486851]/25 bg-[#486851]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#13221F]">
-                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#486851]" />
-                      {article.categoryLabel}
-                    </span>
-                    <span className="tabular-nums">{article.publishedAt}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-1 tabular-nums"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{article.readTime}</span>
-                  </div>
-                  <h2 className={`${displayFont.className} mt-4 text-[24px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#13221F] transition-colors group-hover:text-[#486851] sm:text-[30px]`}>{article.title}</h2>
-                  <p className="mt-3 max-w-2xl text-[15px] leading-[1.68] text-[#4A4F52]">{article.excerpt}</p>
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E3] pt-4">
-                    <span className="text-xs font-medium text-[#595D60]">Published by <span className="text-[#13221F]">{article.author}</span></span>
-                    <button type="button" onClick={(e) => { e.stopPropagation(); setOpenArticleId(article.id); }} className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E3] bg-white px-4 py-1.5 text-xs font-medium text-[#13221F] transition-colors hover:border-[#13221F] hover:bg-[#13221F] hover:text-[#F8F6F1]">
-                      <span>Read article</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
+                <h2 className={`${displayFont.className} mt-4 text-[24px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#13221F] transition-colors group-hover:text-[#486851] sm:text-[30px]`}>{article.title}</h2>
+                <p className="mt-3 max-w-2xl text-[15px] leading-[1.68] text-[#4A4F52]">{article.excerpt}</p>
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E3] pt-4">
+                  <span className="text-xs font-medium text-[#595D60]">Published by <span className="text-[#13221F]">{article.author}</span></span>
+                  <button type="button" onClick={(e) => { e.stopPropagation(); setOpenArticleId(article.id); }} className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E3] bg-white px-4 py-1.5 text-xs font-medium text-[#13221F] transition-colors hover:border-[#13221F] hover:bg-[#13221F] hover:text-[#F8F6F1]">
+                    <span>Read article</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
                 </div>
-              </article>
-            ))}
-          </div>
-        )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
