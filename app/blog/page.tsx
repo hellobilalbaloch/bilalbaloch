@@ -1,242 +1,237 @@
-// app/blog/page.tsx
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
-const displayFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
+type Category = "Engineering" | "Security" | "AI" | "Design";
 
-export interface BlogPost {
+interface Article {
   slug: string;
+  category: Category;
   title: string;
   excerpt: string;
-  date: string;
-  author: string;
-  tag: string;
-  coverImage: string;
-  fallbackImage?: string;
-  content: string[];
+  date: string; // ISO yyyy-mm-dd
+  minutes: number;
+  cover?: string;
+  featured?: boolean;
 }
 
-export const BLOG_POSTS: BlogPost[] = [
-  {
-    slug: "memorization-fades-concepts-stay",
-    title: "Memorization fades, concepts stay",
-    excerpt:
-      "Rote recall expires the moment a problem shifts its setup. Real concepts stay usable because you can rebuild them from scratch.",
-    date: "1 January 2027",
-    author: "Bilal Baloch",
-    tag: "Essays",
-    coverImage:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRIClvwN0dMKqYWvPabTCqhE9wwnl7qMX8edtF8zs5OGLUGm4ZE58b0rg&s=10",
-    fallbackImage: "/download.png",
-    content: [
-      "Memorization feels fast on a quiet Tuesday night. You read a formula, repeat the steps, and convince yourself you know the chapter because you can trace the lines on the page.",
-      "Then the wording changes. A parameter becomes zero, a sign flips, or a question asks why a rule holds instead of where to plug in numbers. Memorized steps do not survive that shift—they only leave you guessing which line you forgot.",
-      "Concepts work differently. When you understand what a definition actually restricts and why a relationship behaves the way it does, forgetting a detail is temporary. You can reconstruct the path from what is still true.",
-      "That is why I keep coming back to first principles in study notes and software alike: fewer shortcuts to recite, more structure to reason through.",
-    ],
-  },
+const CATEGORIES: Category[] = ["Engineering", "Security", "AI", "Design"];
+const PAGE_SIZE = 6;
+
+const ARTICLES: Article[] = [
+  { slug: "account-alerts", category: "Security", featured: true, date: "2026-12-18", minutes: 12,
+    title: "Designing account alerts people actually read",
+    excerpt: "Most security warnings are ignored because they cry wolf. Here is how to rank suspicious sign-ins by risk and explain each one in plain language." },
+  { slug: "gradient-descent", category: "AI", date: "2026-12-11", minutes: 9,
+    title: "Gradient descent, one slope at a time",
+    excerpt: "The calculus behind model training, built up from a single line and a single error." },
+  { slug: "idempotent-apis", category: "Engineering", date: "2026-12-03", minutes: 7,
+    title: "Idempotency keys and the double-charge problem",
+    excerpt: "Networks retry. Your payment endpoint should not care how many times it hears a request." },
+  { slug: "type-scale", category: "Design", date: "2026-11-24", minutes: 5,
+    title: "A type scale you can defend",
+    excerpt: "Choose a ratio, limit the steps, and let spacing carry the rest of the hierarchy." },
+  { slug: "passkeys", category: "Security", date: "2026-11-15", minutes: 8,
+    title: "What passkeys change about phishing",
+    excerpt: "A credential bound to one site cannot be handed to a lookalike. Recovery is the hard part." },
+  { slug: "small-models", category: "AI", date: "2026-11-02", minutes: 11,
+    title: "Training a small classifier on your laptop",
+    excerpt: "Start with a modest dataset, a baseline, and an honest test split." },
+  { slug: "python-bytecode", category: "Engineering", date: "2026-10-21", minutes: 10,
+    title: "From source to bytecode in CPython",
+    excerpt: "Follow a short script through tokens, a syntax tree and the interpreter loop." },
+  { slug: "empty-states", category: "Design", date: "2026-10-09", minutes: 4,
+    title: "Empty states that give directions",
+    excerpt: "Say what happened, then offer the one action that gets the reader moving again." },
+  { slug: "rate-limits", category: "Security", date: "2026-09-28", minutes: 6,
+    title: "Rate limiting the login form",
+    excerpt: "Slow down credential stuffing without locking real people out of their accounts." },
+  { slug: "evals", category: "AI", date: "2026-09-14", minutes: 8,
+    title: "Write the evaluation before the prompt",
+    excerpt: "A handful of real failure cases beats a vague sense that the output got better." },
 ];
 
-function CardThumbnail({
-  post,
-  priority = false,
-}: {
-  post: BlogPost;
-  priority?: boolean;
-}) {
-  const imgRef = useRef<HTMLImageElement | null>(null);
-  const [src, setSrc] = useState(post.coverImage);
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
+const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+    .format(new Date(iso));
 
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486851]";
+
+function Cover({ src, category }: { src?: string; category: Category }) {
+  const [failed, setFailed] = useState(!src);
+  const ref = useRef<HTMLImageElement>(null);
+
+  // Catch images that failed before React hydrated.
   useEffect(() => {
-    setSrc(post.coverImage);
-    setLoaded(false);
-    setFailed(false);
+    const img = ref.current;
+    if (img?.complete && img.naturalWidth === 0) setFailed(true);
+  }, []);
 
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth > 0) {
-      setLoaded(true);
-    }
-
-    const timer = window.setTimeout(() => {
-      if (imgRef.current && imgRef.current.naturalWidth > 0) {
-        setLoaded(true);
-      }
-    }, 2500);
-
-    return () => window.clearTimeout(timer);
-  }, [post.coverImage]);
-
-  const handleError = () => {
-    if (post.fallbackImage && src !== post.fallbackImage) {
-      setSrc(post.fallbackImage);
-      return;
-    }
-    setFailed(true);
-  };
-
-  return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#13221F]/12 bg-[#EFECE4]">
-      {!failed ? (
-        <img
-          ref={imgRef}
-          src={src}
-          alt={post.title}
-          loading="eager"
-          fetchPriority={priority ? "high" : "auto"}
-          decoding="async"
-          referrerPolicy="no-referrer"
-          onLoad={() => setLoaded(true)}
-          onError={handleError}
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-        />
-      ) : (
-        <div className="flex h-full w-full items-center justify-center px-4 text-center text-xs font-medium text-[#595D60]">
-          {post.title}
-        </div>
-      )}
-
-      {!loaded && !failed && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 animate-pulse bg-[#E5E2D9]"
-        />
-      )}
-    </div>
-  );
-}
-
-export default function BlogPage() {
-  const [activeSlug, setActiveSlug] = useState<string | null>(null);
-
-  const activePost = useMemo(() => {
-    if (!activeSlug) return null;
-    return BLOG_POSTS.find((p) => p.slug === activeSlug) ?? null;
-  }, [activeSlug]);
-
-  useEffect(() => {
-    if (!activePost) return;
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [activePost]);
-
-  if (activePost) {
+  if (failed) {
     return (
-      <div className="min-h-screen bg-[#F8F6F1] text-[#13221F] selection:bg-[#13221F] selection:text-[#F8F6F1]">
-        <article className="mx-auto max-w-[960px] px-5 py-10 sm:px-8 sm:py-14">
-          <div className="flex items-center justify-between border-b border-[#13221F]/12 pb-5">
-            <button
-              type="button"
-              onClick={() => setActiveSlug(null)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#13221F]/15 bg-[#FAF9F6] px-4 py-2 text-xs font-medium text-[#13221F] transition-colors hover:border-[#13221F] hover:bg-[#13221F] hover:text-[#F8F6F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Back to Blog</span>
-            </button>
-
-            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#595D60]">
-              {activePost.tag}
-            </span>
-          </div>
-
-          <header className="mt-10 max-w-3xl">
-            <h1
-              className={`${displayFont.className} text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#13221F] sm:text-[48px]`}
-            >
-              {activePost.title}
-            </h1>
-
-            <p className="mt-4 text-[12px] font-medium uppercase tracking-[0.12em] text-[#595D60]">
-              Published by {activePost.author} &middot; {activePost.date}
-            </p>
-          </header>
-
-          <figure className="mt-8 overflow-hidden rounded-xl border border-[#13221F]/12 bg-[#EFECE4]">
-            <img
-              src={activePost.coverImage}
-              alt={activePost.title}
-              referrerPolicy="no-referrer"
-              className="aspect-[16/9] w-full object-cover"
-            />
-          </figure>
-
-          <div className="mx-auto mt-10 max-w-[66ch] space-y-6 text-[17px] leading-[1.82] text-[#26332F] sm:text-[18px]">
-            <p className="font-medium text-[#13221F]">{activePost.excerpt}</p>
-            {activePost.content.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
-          </div>
-        </article>
+      <div
+        aria-hidden="true"
+        className="flex h-full w-full items-end bg-[#13221F] p-6 sm:p-10"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(0deg, transparent 0 31px, rgba(248,246,241,.09) 31px 32px)",
+        }}
+      >
+        <span className="font-serif text-4xl text-[#F8F6F1] sm:text-5xl">{category}</span>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F6F1] text-[#13221F] selection:bg-[#13221F] selection:text-[#F8F6F1]">
-      <main className="mx-auto max-w-[1160px] px-5 py-14 sm:px-8 sm:py-20">
-        <header className="flex flex-col gap-4 border-b border-[#13221F]/12 pb-8 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#595D60] transition-colors hover:text-[#13221F]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Home</span>
-            </Link>
-            <h1
-              className={`${displayFont.className} mt-2 text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#13221F] sm:text-[48px]`}
-            >
-              Blog.
-            </h1>
-          </div>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img ref={ref} src={src} alt="" onError={() => setFailed(true)} className="h-full w-full object-cover" />
+  );
+}
 
-          <span className="text-xs font-medium uppercase tracking-[0.16em] text-[#595D60]">
-            {BLOG_POSTS.length} Published
-          </span>
-        </header>
-
-        <section className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-          {BLOG_POSTS.map((post, idx) => (
-            <button
-              key={post.slug}
-              type="button"
-              onClick={() => setActiveSlug(post.slug)}
-              className="group flex min-w-0 flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40"
-            >
-              <CardThumbnail post={post} priority={idx === 0} />
-
-              <p className="mt-4 text-[12px] text-[#595D60]">
-                Published by {post.author} &middot; {post.date}
-              </p>
-
-              <h2
-                className={`${displayFont.className} mt-1.5 text-[20px] font-semibold leading-[1.28] tracking-[-0.02em] text-[#13221F] transition-colors group-hover:text-[#486851]`}
-              >
-                {post.title}
-              </h2>
-
-              <p className="mt-2 line-clamp-3 text-[14px] leading-[1.65] text-[#4C5653]">
-                {post.excerpt}
-              </p>
-
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#13221F]">
-                <span>Read article</span>
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </span>
-            </button>
-          ))}
-        </section>
-      </main>
+function Meta({ article }: { article: Article }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm tabular-nums text-[#595D60]">
+      <span className="rounded-full border border-[#486851]/30 px-2.5 py-0.5 text-[#486851]">
+        {article.category}
+      </span>
+      <time dateTime={article.date}>{formatDate(article.date)}</time>
+      <span>{article.minutes} min read</span>
     </div>
   );
 }
+
+// The ::after overlay makes the whole card clickable with a single link.
+const stretched = "after:absolute after:inset-0 after:content-[''] focus-visible:outline-none";
+const card =
+  "group relative overflow-hidden rounded-xl border border-[#E5E5E3] bg-white transition duration-200 hover:border-[#486851]/50 hover:shadow-[0_12px_32px_-16px_rgba(19,34,31,0.25)] motion-safe:hover:-translate-y-0.5 focus-within:ring-2 focus-within:ring-[#486851] focus-within:ring-offset-2 focus-within:ring-offset-[#F8F6F1]";
+
+export default function BlogPage() {
+  const [active, setActive] = useState<Category | "All">("All");
+  const [visible, setVisible] = useState(PAGE_SIZE);
+
+  const matches = ARTICLES.filter((a) => active === "All" || a.category === active);
+  const featured = matches.find((a) => a.featured);
+  const rest = matches.filter((a) => a !== featured);
+  const shown = rest.slice(0, visible);
+
+  const select = (next: Category | "All") => {
+    setActive(next);
+    setVisible(PAGE_SIZE);
+  };
+
+  return (
+    <main className="min-h-screen bg-[#F8F6F1] text-[#13221F] antialiased">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+        <header>
+          <p className="mb-4 text-sm font-medium text-[#486851]">Field notes</p>
+          <h1 className="max-w-3xl font-serif text-4xl leading-[1.1] tracking-tight sm:text-6xl">
+            Writing on building{" "}
+            <span className="box-decoration-clone bg-[linear-gradient(transparent_62%,#FEF08A_62%)] px-1">
+              useful
+            </span>{" "}
+            software
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-[#595D60]">
+            Practical essays on engineering, security, AI and design.
+          </p>
+        </header>
+
+        <div
+          role="group"
+          aria-label="Filter articles by category"
+          className="-mx-5 mt-10 flex gap-2 overflow-x-auto border-b border-[#E5E5E3] px-5 pb-5 pt-1 [scrollbar-width:none] sm:mx-0 sm:px-1 [&::-webkit-scrollbar]:hidden"
+        >
+          {(["All", ...CATEGORIES] as const).map((name) => {
+            const pressed = active === name;
+            const count = name === "All" ? ARTICLES.length : ARTICLES.filter((a) => a.category === name).length;
+            return (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={pressed}
+                onClick={() => select(name)}
+                className={`min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors ${focusRing} ${
+                  pressed
+                    ? "border-[#13221F] bg-[#13221F] text-white"
+                    : "border-[#E5E5E3] bg-white hover:border-[#486851]"
+                }`}
+              >
+                {name}
+                <span className={`ml-2 tabular-nums ${pressed ? "text-white/70" : "text-[#595D60]"}`}>{count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="sr-only" aria-live="polite">{matches.length} articles shown</p>
+
+        {featured && (
+          <section aria-label="Featured article" className="mt-10">
+            <article className={`${card} grid grid-cols-1 lg:grid-cols-12`}>
+              <div className="aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">
+                <Cover src={featured.cover} category={featured.category} />
+              </div>
+              <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-5">
+                <Meta article={featured} />
+                <h2 className="mt-5 font-serif text-3xl leading-tight sm:text-4xl">
+                  <Link href={`/blog/${featured.slug}`} className={stretched}>{featured.title}</Link>
+                </h2>
+                <p className="mt-4 line-clamp-2 leading-relaxed text-[#595D60]">{featured.excerpt}</p>
+                <span aria-hidden="true" className="mt-8 text-sm font-medium text-[#486851] underline-offset-4 group-hover:underline">
+                  Read article
+                </span>
+              </div>
+            </article>
+          </section>
+        )}
+
+        {matches.length === 0 ? (
+          <section className="mt-10 rounded-xl border border-[#E5E5E3] bg-white px-6 py-16 text-center">
+            <h2 className="font-serif text-2xl">No articles in this category yet</h2>
+            <p className="mt-2 text-[#595D60]">Browse everything else in the meantime.</p>
+            <button
+              type="button"
+              onClick={() => select("All")}
+              className={`mt-6 min-h-11 rounded-full bg-[#13221F] px-6 text-sm font-medium text-white ${focusRing}`}
+            >
+              Show all articles
+            </button>
+          </section>
+        ) : (
+          <section aria-label="Articles" className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            {shown.map((article) => (
+              <article key={article.slug} className={`${card} flex flex-col p-6`}>
+                <Meta article={article} />
+                <h3 className="mt-5 font-serif text-2xl leading-snug transition-colors group-hover:text-[#486851]">
+                  <Link href={`/blog/${article.slug}`} className={stretched}>{article.title}</Link>
+                </h3>
+                <p className="mt-3 line-clamp-3 leading-relaxed text-[#595D60]">{article.excerpt}</p>
+              </article>
+            ))}
+          </section>
+        )}
+
+        {rest.length > 0 && (
+          <footer className="mt-14 flex flex-col items-center gap-4 border-t border-[#E5E5E3] pt-8">
+            <p className="text-sm tabular-nums text-[#595D60]">
+              Showing {shown.length + (featured ? 1 : 0)} of {matches.length} articles
+            </p>
+            {shown.length < rest.length && (
+              <button
+                type="button"
+                onClick={() => setVisible((v) => v + PAGE_SIZE)}
+                className={`min-h-11 rounded-full border border-[#E5E5E3] bg-white px-6 text-sm font-medium hover:border-[#486851] ${focusRing}`}
+              >
+                Load more
+              </button>
+            )}
+          </footer>
+        )}
+      </div>
+    </main>
+  );
+}
+
+
