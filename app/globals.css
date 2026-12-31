@@ -1,2 +1,68 @@
 @import "tailwindcss";
+@keyframes yearFlipOut {
+  0%,
+  30% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  55% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+}
 
+@keyframes yearFlipIn {
+  0%,
+  45% {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+  75%,
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes textReveal {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(14px);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineExpand {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-flip-out {
+  transform-origin: center bottom;
+  animation: yearFlipOut 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-flip-in {
+  transform-origin: center top;
+  animation: yearFlipIn 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-text-reveal {
+  animation: textReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-line-expand {
+  transform-origin: center;
+  animation: lineExpand 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
