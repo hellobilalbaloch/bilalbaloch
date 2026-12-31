@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
@@ -128,16 +128,22 @@ function ArticleReader({ article, onBack }: { article: Article; onBack: () => vo
             <p>Memorization creates the illusion of understanding. When you repeat a formula ten times or stare at your notes until every sentence looks familiar, your brain confuses <strong>recognition</strong> with <strong>mastery</strong>.</p>
             <p>Recognizing an answer when it&apos;s sitting in front of you is easy. Being able to actually use it, explain why it works, or apply it to a brand-new problem is completely different. Rote memory stores isolated facts like loose files dumped in a folder with no labels. The moment the question changes shape—even a little—the memorized script breaks down.</p>
 
-            <blockquote className="my-8 rounded-xl border-l-[3px] border-[#486851] bg-white px-5 py-4 text-[16px] leading-[1.7] text-[#13221F] shadow-[0_2px_12px_rgba(19,34,31,0.04)] sm:px-6">
+            <blockquote className="my-8 border-l-2 border-[#486851] pl-5 text-[16px] italic leading-[1.75] text-[#13221F]">
               When you memorize, you are renting an answer. When you understand a concept, you own it—and you can rebuild the answer even if you forget the exact words.
             </blockquote>
 
             <h2 className={`${displayFont.className} pt-4 text-[22px] font-semibold tracking-[-0.02em] text-[#13221F] sm:text-[26px]`}>Why concepts are stronger</h2>
             <p>Concepts are the engine underneath the facts. Whether I&apos;m working through Precalculus, reading foundational math, or trying to understand any new skill, the moment I stop chasing the answer and ask <em>&ldquo;Why does this actually work?&rdquo;</em>, everything gets lighter.</p>
-            <ul className="space-y-3.5 rounded-xl border border-[#E5E5E3] bg-white/80 p-5 sm:p-6">
-              <li className="flex gap-3"><span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#486851]" /><span><strong className="text-[#13221F]">Concepts compress information.</strong> Instead of memorizing ten separate formulas, one clear concept lets you derive all ten whenever you need them.</span></li>
-              <li className="flex gap-3"><span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#486851]" /><span><strong className="text-[#13221F]">They actually transfer.</strong> A memorized fact only works for the exact question it came from. A real concept works on problems you have never seen before.</span></li>
-              <li className="flex gap-3"><span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#486851]" /><span><strong className="text-[#13221F]">They don&apos;t expire after the exam.</strong> Cramming disappears in days. Understanding changes how you think, so it sticks around for years and makes the next topic easier to learn.</span></li>
+            <ul className="list-disc space-y-3 pl-5 marker:text-[#486851]">
+              <li>
+                <strong className="text-[#13221F]">Concepts compress information.</strong> Instead of memorizing ten separate formulas, one clear concept lets you derive all ten whenever you need them.
+              </li>
+              <li>
+                <strong className="text-[#13221F]">They actually transfer.</strong> A memorized fact only works for the exact question it came from. A real concept works on problems you have never seen before.
+              </li>
+              <li>
+                <strong className="text-[#13221F]">They don&apos;t expire after the exam.</strong> Cramming disappears in days. Understanding changes how you think, so it sticks around for years and makes the next topic easier to learn.
+              </li>
             </ul>
 
             <h2 className={`${displayFont.className} pt-4 text-[22px] font-semibold tracking-[-0.02em] text-[#13221F] sm:text-[26px]`}>The only way you should study anything</h2>
@@ -154,6 +160,19 @@ function ArticleReader({ article, onBack }: { article: Article; onBack: () => vo
 export default function BlogPage() {
   const [openArticleId, setOpenArticleId] = useState<string | null>(null);
 
+  useEffect(() => {
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+    return () => {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    };
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [openArticleId]);
+
   const openArticle = useMemo(
     () => ARTICLES.find((a) => a.id === openArticleId) ?? null,
     [openArticleId]
@@ -169,7 +188,7 @@ export default function BlogPage() {
   }
 
   return (
-    <section id="blog" className="relative min-h-screen w-full overflow-hidden bg-[#F8F6F1] py-20 sm:py-24 lg:py-28">
+    <section id="blog" className="relative min-h-screen w-full overflow-x-clip bg-[#F8F6F1] py-20 sm:py-24 lg:py-28">
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#486851]/[0.05] blur-3xl" />
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E3] pb-4">
