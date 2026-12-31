@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { ArrowLeft, ArrowUpRight, BookOpen, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
 const displayFont = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600", "700"] });
@@ -26,7 +26,7 @@ const ARTICLES: Article[] = [
     subtitle: "Why understanding the root idea outlasts cramming—and how memorization quietly fools us into thinking we know something.",
     excerpt: "When you memorize a formula or a definition, you borrow an answer. When you understand the concept, you can rebuild the answer from scratch whenever you need it.",
     author: "Bilal Baloch",
-    publishedAt: "Jan 1, 2027",
+    publishedAt: "1 Jan 2027",
     readTime: "6 min read",
     // Add your blog image here, e.g. "/images/concepts-blog.jpg" or an external URL
     coverSrc: "",
@@ -87,25 +87,16 @@ function ArticleReader({ article, onBack }: { article: Article; onBack: () => vo
           </div>
 
           <header>
-            <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#595D60]">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#486851]/25 bg-[#486851]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#13221F]">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#486851]" />
-                {article.categoryLabel}
-              </span>
-              <span className="tabular-nums">{article.publishedAt}</span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1 tabular-nums">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                {article.readTime}
-              </span>
-            </div>
-            <h1 className={`${displayFont.className} mt-5 text-[30px] font-semibold leading-[1.16] tracking-[-0.03em] text-[#13221F] sm:text-[42px]`}>{article.title}</h1>
+            <p className="text-xs font-medium tracking-[0.04em] text-[#6E7275] tabular-nums">
+              Published on {article.publishedAt}
+            </p>
+            <h1 className={`${displayFont.className} mt-4 text-[30px] font-semibold leading-[1.16] tracking-[-0.03em] text-[#13221F] sm:text-[42px]`}>{article.title}</h1>
             <p className="mt-4 text-[17px] leading-[1.6] text-[#4A4F52] sm:text-[18px]">{article.subtitle}</p>
             <div className="mt-6 flex items-center gap-3 border-t border-b border-[#E5E5E3] py-4">
               <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#13221F] text-xs font-semibold text-[#F8F6F1]">BB</div>
               <div>
                 <p className="text-sm font-medium text-[#13221F]">Published by {article.author}</p>
-                <p className="text-xs text-[#6E7275] tabular-nums">{article.publishedAt} · {article.readTime}</p>
+                <p className="text-xs text-[#6E7275] tabular-nums">Published on {article.publishedAt}</p>
               </div>
             </div>
           </header>
@@ -197,22 +188,23 @@ export default function BlogPage() {
                 <ArticleCover title={article.title} categoryLabel={article.categoryLabel} coverSrc={article.coverSrc} />
               </div>
               <div className="lg:col-span-7">
-                <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#6E7275]">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#486851]/25 bg-[#486851]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#13221F]">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#486851]" />
-                    {article.categoryLabel}
-                  </span>
-                  <span className="tabular-nums">{article.publishedAt}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1 tabular-nums"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{article.readTime}</span>
-                </div>
-                <h2 className={`${displayFont.className} mt-4 text-[24px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#13221F] transition-colors group-hover:text-[#486851] sm:text-[30px]`}>{article.title}</h2>
+                <p className="text-xs font-medium tracking-[0.04em] text-[#6E7275] tabular-nums">
+                  Published on {article.publishedAt}
+                </p>
+                <h2 className={`${displayFont.className} mt-3 text-[24px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#13221F] transition-colors group-hover:text-[#486851] sm:text-[30px]`}>{article.title}</h2>
                 <p className="mt-3 max-w-2xl text-[15px] leading-[1.68] text-[#4A4F52]">{article.excerpt}</p>
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E5E3] pt-4">
                   <span className="text-xs font-medium text-[#595D60]">Published by <span className="text-[#13221F]">{article.author}</span></span>
-                  <button type="button" onClick={(e) => { e.stopPropagation(); setOpenArticleId(article.id); }} className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E3] bg-white px-4 py-1.5 text-xs font-medium text-[#13221F] transition-colors hover:border-[#13221F] hover:bg-[#13221F] hover:text-[#F8F6F1]">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setOpenArticleId(article.id);
+                    }}
+                    className="group/btn inline-flex items-center gap-2 border-b border-[#13221F] pb-1 text-xs font-semibold tracking-[0.04em] text-[#13221F] transition-colors hover:border-[#486851] hover:text-[#486851] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13221F]/40"
+                  >
                     <span>Read article</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>
