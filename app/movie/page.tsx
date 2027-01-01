@@ -938,4 +938,4 @@ export function MoviesSection() {
   );
 }
 
-export default MoviesSection;minder of how far curiosity, patience, and human persistence can carry us against impossible odds.",
+export default MoviesSection;
