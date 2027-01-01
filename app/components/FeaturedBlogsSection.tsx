@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { POSTS } from "@/lib/posts";
+import { POSTS } from "@/app/lib/posts/page";
 
 const displayFont = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["600", "700"] });
 
