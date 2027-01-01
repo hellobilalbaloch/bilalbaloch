@@ -424,7 +424,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, Film, Search, Shuffle, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Eye, Film, LayoutGrid, Link2, Plus, Search, Shuffle, X } from "lucide-react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
 const displayFont = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600", "700"] });
@@ -443,6 +443,7 @@ interface MovieEntry {
 
 const FAVORITE_ID = "3-idiots";
 const STORAGE_KEY = "movie-watchlist";
+const WATCHED_KEY = "movie-watched";
 
 const MOVIES: MovieEntry[] = [
   {
@@ -533,6 +534,118 @@ const MOVIES: MovieEntry[] = [
     note: "Most recommended — my all-time favorite. A sharp, heartfelt reminder to chase real understanding and curiosity over blind memorization.",
     posterSrc: "https://m.media-amazon.com/images/M/MV5BNzc4ZWQ3NmYtODE0Ny00YTQ4LTlkZWItNTBkMGQ0MmUwMmJlXkEyXkFqcGc@._V1_.jpg",
   },
+  {
+    id: "how-to-rob-a-bank", year: "2027", releaseYear: "2026",
+    title: "How to Rob a Bank",
+    director: "David Leitch",
+    genre: "Action · Crime · Thriller",
+    note: "Bank robbers post their heists on social media while dodging the police.",
+    posterSrc: "/posters/how-to-rob-a-bank.jpg",
+  },
+  {
+    id: "karwaan", year: "2027", releaseYear: "2018",
+    title: "Karwaan",
+    director: "Akarsh Khurana",
+    genre: "Comedy · Drama",
+    note: "A road trip that starts with a mix-up over a body.",
+    posterSrc: "/posters/karwaan.jpg",
+  },
+  {
+    id: "train-to-busan", year: "2027", releaseYear: "2016",
+    title: "Train to Busan",
+    director: "Yeon Sang-ho",
+    genre: "Action · Horror · Thriller",
+    note: "Passengers fight to survive a zombie outbreak aboard a train.",
+    posterSrc: "/posters/train-to-busan.jpg",
+  },
+  {
+    id: "obsession", year: "2027", releaseYear: "2026",
+    title: "Obsession",
+    director: "Curry Barker",
+    genre: "Horror",
+    note: "A romantic wish comes true with frightening consequences.",
+    posterSrc: "/posters/obsession.jpg",
+  },
+  {
+    id: "deadpool", year: "2027", releaseYear: "2016",
+    title: "Deadpool",
+    director: "Tim Miller",
+    genre: "Action · Comedy",
+    note: "A wisecracking mercenary hunts the man who changed his life.",
+    posterSrc: "/posters/deadpool.jpg",
+  },
+  {
+    id: "bajrangi-bhaijaan", year: "2027", releaseYear: "2015",
+    title: "Bajrangi Bhaijaan",
+    director: "Kabir Khan",
+    genre: "Comedy · Drama",
+    note: "A devoted man sets out to take a lost girl home across the border.",
+    posterSrc: "/posters/bajrangi-bhaijaan.jpg",
+  },
+  {
+    id: "laila-majnu", year: "2027", releaseYear: "2018",
+    title: "Laila Majnu",
+    director: "Sajid Ali",
+    genre: "Romance · Drama",
+    note: "A modern Kashmir retelling of the classic love story.",
+    posterSrc: "/posters/laila-majnu.jpg",
+  },
+  {
+    id: "amor-y-matematicas", year: "2027", releaseYear: "2022",
+    title: "Amor y Matemáticas",
+    director: "Claudia Sainte-Luce",
+    genre: "Comedy · Music",
+    note: "A former boy-band singer finds his life shaken up.",
+    posterSrc: "/posters/amor-y-matematicas.jpg",
+  },
+  {
+    id: "avengers-endgame", year: "2027", releaseYear: "2019",
+    title: "Avengers: Endgame",
+    director: "Anthony Russo, Joe Russo",
+    genre: "Action · Sci-Fi · Adventure",
+    note: "The remaining Avengers try to undo Thanos’s damage.",
+    posterSrc: "/posters/avengers-endgame.jpg",
+  },
+  {
+    id: "avengers-infinity-war", year: "2027", releaseYear: "2018",
+    title: "Avengers: Infinity War",
+    director: "Anthony Russo, Joe Russo",
+    genre: "Action · Sci-Fi · Adventure",
+    note: "The Avengers face Thanos as he gathers the Infinity Stones.",
+    posterSrc: "/posters/avengers-infinity-war.jpg",
+  },
+  {
+    id: "the-amazing-spider-man", year: "2027", releaseYear: "2012",
+    title: "The Amazing Spider-Man",
+    director: "Marc Webb",
+    genre: "Action · Adventure",
+    note: "Peter Parker gets his powers and looks into his parents’ past.",
+    posterSrc: "/posters/the-amazing-spider-man.jpg",
+  },
+  {
+    id: "the-amazing-spider-man-2", year: "2027", releaseYear: "2014",
+    title: "The Amazing Spider-Man 2",
+    director: "Marc Webb",
+    genre: "Action · Adventure",
+    note: "Peter juggles love, old secrets and new enemies.",
+    posterSrc: "/posters/the-amazing-spider-man-2.jpg",
+  },
+  {
+    id: "spider-man-homecoming", year: "2027", releaseYear: "2017",
+    title: "Spider-Man: Homecoming",
+    director: "Jon Watts",
+    genre: "Action · Comedy · Adventure",
+    note: "A teenage Peter tries to prove himself against the Vulture.",
+    posterSrc: "/posters/spider-man-homecoming.jpg",
+  },
+  {
+    id: "spider-man-no-way-home", year: "2027", releaseYear: "2021",
+    title: "Spider-Man: No Way Home",
+    director: "Jon Watts",
+    genre: "Action · Sci-Fi · Adventure",
+    note: "A spell gone wrong brings visitors from other universes.",
+    posterSrc: "/posters/spider-man-no-way-home.jpg",
+  },
 ];
 
 // Filter options come from the data, so a new year or genre appears by itself.
@@ -541,14 +654,14 @@ const GENRES = Array.from(new Set(MOVIES.flatMap((m) => m.genre.split(" · "))))
 const startYear = (m: MovieEntry) => parseInt(m.releaseYear, 10);
 
 const control =
-  "rounded-xl border border-[#E5E5E3] bg-white px-3.5 py-2.5 text-sm text-[#13221F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#486851]";
+  "rounded-xl border border-white/15 bg-[#141414] px-3.5 py-2.5 text-sm text-white transition hover:border-white/50 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white";
 
 function Poster({ movie }: { movie: MovieEntry }) {
   const [failed, setFailed] = useState(false);
 
   if (!movie.posterSrc || failed) {
     return (
-      <div className="flex aspect-[2/3] w-full flex-col items-center justify-center gap-3 rounded-xl bg-[#E5E2D9] p-3 text-center text-[#13221F]">
+      <div className="flex aspect-[2/3] w-full flex-col items-center justify-center gap-3 rounded-xl bg-[#1c1c1c] p-3 text-center text-white">
         <Film className="h-6 w-6" aria-hidden="true" />
         <span className="text-sm font-medium">{movie.title}</span>
       </div>
@@ -565,7 +678,7 @@ function Poster({ movie }: { movie: MovieEntry }) {
       alt={`${movie.title} poster`}
       loading="lazy"
       onError={() => setFailed(true)}
-      className="aspect-[2/3] w-full rounded-xl bg-[#E5E2D9] object-cover"
+      className="aspect-[2/3] w-full rounded-xl bg-[#1c1c1c] object-cover"
     />
   );
 }
@@ -580,6 +693,49 @@ export function MoviesSection() {
   const [saved, setSaved] = useState<string[]>([]);
   const [selected, setSelected] = useState<MovieEntry | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const [watched, setWatched] = useState<string[]>([]);
+  const [compact, setCompact] = useState(false);
+  const [copied, setCopied] = useState("");
+
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(WATCHED_KEY) ?? "[]");
+      if (Array.isArray(stored)) setWatched(stored);
+    } catch {}
+    // A shared link such as /movies#deadpool opens that title.
+    const linked = MOVIES.find((m) => m.id === window.location.hash.slice(1));
+    if (linked) setSelected(linked);
+
+    // Press "/" to jump to search.
+    const onKey = (e: KeyboardEvent) => {
+      const typing = (e.target as HTMLElement).closest("input, textarea, select, dialog");
+      if (e.key === "/" && !typing) {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const toggleWatched = (id: string) => {
+    const next = watched.includes(id) ? watched.filter((w) => w !== id) : [...watched, id];
+    setWatched(next);
+    try {
+      localStorage.setItem(WATCHED_KEY, JSON.stringify(next));
+    } catch {}
+  };
+
+  const share = async (id: string) => {
+    const url = `${window.location.origin}${window.location.pathname}#${id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(id);
+    } catch {
+      window.location.hash = id; // the link is then in the address bar
+    }
+  };
 
   useEffect(() => {
     try {
@@ -627,6 +783,12 @@ export function MoviesSection() {
     setSavedOnly(false);
   };
 
+  const step = (dir: number) => {
+    if (!selected || !results.length) return;
+    const i = results.findIndex((m) => m.id === selected.id);
+    setSelected(results[(i + dir + results.length) % results.length]);
+  };
+
   const select = (
     label: string,
     value: string,
@@ -641,20 +803,21 @@ export function MoviesSection() {
   );
 
   return (
-    <section id="movies" className="w-full scroll-mt-20 bg-[#F8F6F1] py-16 sm:py-24">
+    <section id="movies" className="w-full scroll-mt-20 bg-[#070707] py-16 sm:py-24">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-        <h2 className={`${displayFont.className} text-4xl font-bold tracking-tight text-[#13221F] sm:text-5xl`}>
+        <h2 className={`${displayFont.className} text-4xl font-bold tracking-tight text-white sm:text-5xl`}>
           Movies and drama I recommend
         </h2>
 
         <div className="mt-8 flex flex-wrap gap-3">
           <label className="relative min-w-[220px] flex-1">
-            <Search className="absolute left-3.5 top-3 h-4 w-4 text-[#6E7275]" aria-hidden="true" />
+            <Search className="absolute left-3.5 top-3 h-4 w-4 text-white/50" aria-hidden="true" />
             <input
+              ref={searchRef}
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search title or director"
+              placeholder="Search title or director ( / )"
               aria-label="Search title or director"
               className={`${control} w-full pl-10`}
             />
@@ -664,8 +827,12 @@ export function MoviesSection() {
           {select("Year added", year, setYear, [["all", "All years"], ...YEARS.map((y): [string, string] => [y, `Added ${y}`])])}
           {select("Sort", sort, setSort, [["mine", "My order"], ["newest", "Newest release"], ["title", "A to Z"]])}
           <button type="button" aria-pressed={savedOnly} onClick={() => setSavedOnly(!savedOnly)}
-            className={`${control} ${savedOnly ? "!bg-[#13221F] !text-white" : ""}`}>
+            className={`${control} ${savedOnly ? "!bg-white !text-black" : ""}`}>
             Watchlist ({saved.length})
+          </button>
+          <button type="button" aria-pressed={compact} onClick={() => setCompact(!compact)}
+            className={`${control} inline-flex items-center gap-2`}>
+            <LayoutGrid className="h-4 w-4" aria-hidden="true" /> {compact ? "Large" : "Compact"}
           </button>
           <button type="button" disabled={!results.length}
             onClick={() => setSelected(results[Math.floor(Math.random() * results.length)])}
@@ -674,39 +841,50 @@ export function MoviesSection() {
           </button>
         </div>
 
-        <p aria-live="polite" className="mt-5 text-sm text-[#6E7275]">
-          Showing {results.length} of {MOVIES.length}
+        <p aria-live="polite" className="mt-5 text-sm text-white/50">
+          Showing {results.length} of {MOVIES.length}. Watched {watched.length}.
         </p>
 
         {results.length === 0 ? (
-          <div className="mt-10 text-center text-[#595D60]">
+          <div className="mt-10 text-center text-white/70">
             <p>{savedOnly && !saved.length ? "Your watchlist is empty. Tap a bookmark to save a title." : "Nothing matches these filters."}</p>
             <button type="button" onClick={reset} className={`${control} mt-4`}>Clear filters</button>
           </div>
         ) : (
-          <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">
+          <ul className={`mt-6 grid gap-3 sm:gap-5 ${compact ? "grid-cols-3 sm:grid-cols-5 lg:grid-cols-7" : "grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"}`}>
             {results.map((m) => (
-              <li key={m.id} className="relative">
+              <li key={m.id} className="group/card relative transition duration-300 hover:-translate-y-1 motion-reduce:transform-none">
                 <button type="button" onClick={() => setSelected(m)}
-                  className="group block w-full rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#486851] focus-visible:ring-offset-4">
-                  <Poster movie={m} />
-                  <span className={`${displayFont.className} mt-3 block font-semibold leading-snug text-[#13221F] group-hover:underline`}>
+                  className="group block w-full rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4">
+                  <span className="block overflow-hidden rounded-xl border border-white/10 transition group-hover/card:border-white/60">
+                    <span className="block transition duration-300 group-hover/card:scale-105 motion-reduce:transform-none">
+                      <Poster movie={m} />
+                    </span>
+                  </span>
+                  <span className={`${displayFont.className} mt-3 block font-semibold leading-snug text-white group-hover:underline`}>
                     {m.title}
                   </span>
-                  <span className="mt-1 block text-xs text-[#6E7275]">
+                  <span className="mt-1 block text-xs text-white/50">
                     {m.releaseYear}{m.series && ", series"}
                   </span>
                   {m.id === FAVORITE_ID && (
-                    <span className="mt-2 inline-block rounded-full bg-[#FEF08A] px-2.5 py-0.5 text-xs font-medium text-[#13221F]">
+                    <span className="mt-2 inline-block rounded-full bg-[#FEF08A] px-2.5 py-0.5 text-xs font-medium text-black">
                       My all-time favorite
                     </span>
                   )}
                 </button>
-                <button type="button" onClick={() => toggleSaved(m.id)}
-                  aria-pressed={saved.includes(m.id)} aria-label={`Save ${m.title} to watchlist`}
-                  className="absolute right-2 top-2 rounded-full bg-[#13221F]/85 p-2 text-white">
-                  <Bookmark className={`h-4 w-4 ${saved.includes(m.id) ? "fill-current" : ""}`} aria-hidden="true" />
-                </button>
+                <div className="absolute right-2 top-2 flex flex-col gap-2">
+                  {[
+                    { on: saved.includes(m.id), toggle: toggleSaved, Icon: saved.includes(m.id) ? Check : Plus, label: "Watchlist" },
+                    { on: watched.includes(m.id), toggle: toggleWatched, Icon: Eye, label: "Watched" },
+                  ].map(({ on, toggle, Icon, label }) => (
+                    <button key={label} type="button" title={label} aria-label={`${label}: ${m.title}`}
+                      aria-pressed={on} onClick={() => toggle(m.id)}
+                      className={`rounded-full border border-white/30 p-2 backdrop-blur ${on ? "bg-white text-black" : "bg-black/70 text-white opacity-0 transition hover:bg-white hover:text-black focus-visible:opacity-100 group-hover/card:opacity-100 group-focus-within/card:opacity-100 [@media(hover:none)]:opacity-100"}`}>
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
               </li>
             ))}
           </ul>
@@ -716,28 +894,42 @@ export function MoviesSection() {
       <dialog
         ref={dialogRef}
         aria-labelledby="movie-title"
-        onClose={() => setSelected(null)}
+        onClose={() => { setSelected(null); setCopied(""); }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") step(-1);
+          if (e.key === "ArrowRight") step(1);
+        }}
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-        className="m-auto w-[min(92vw,640px)] rounded-2xl bg-white p-0 backdrop:bg-black/60"
+        className="m-auto w-[min(92vw,640px)] rounded-2xl max-h-[90vh] overflow-y-auto border border-white/15 bg-[#121212] p-0 text-white backdrop:bg-black/80"
       >
         {selected && (
           <div className="grid gap-6 p-6 sm:grid-cols-[200px_1fr]">
             <div className="mx-auto w-40 sm:w-full">
               <Poster key={selected.id} movie={selected} />
             </div>
-            <div className="text-[#13221F]">
+            <div className="text-white">
               <div className="flex items-start justify-between gap-3">
                 <h3 id="movie-title" className={`${displayFont.className} text-2xl font-bold`}>{selected.title}</h3>
                 <button type="button" aria-label="Close" onClick={() => dialogRef.current?.close()}>
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
-              <p className="mt-2 text-sm text-[#6E7275]">{selected.releaseYear}, {selected.genre}</p>
-              <p className="mt-1 text-sm text-[#595D60]">Directed by {selected.director}</p>
+              <p className="mt-2 text-sm text-white/50">{selected.releaseYear}, {selected.genre}</p>
+              <p className="mt-1 text-sm text-white/70">Directed by {selected.director}</p>
               <p className="mt-4 leading-relaxed">{selected.note}</p>
               <button type="button" onClick={() => toggleSaved(selected.id)} className={`${control} mt-5`}>
                 {saved.includes(selected.id) ? "Remove from watchlist" : "Add to watchlist"}
               </button>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" aria-pressed={watched.includes(selected.id)} onClick={() => toggleWatched(selected.id)} className={`${control} inline-flex items-center gap-2`}>
+                  <Eye className="h-4 w-4" aria-hidden="true" /> {watched.includes(selected.id) ? "Watched" : "Mark watched"}
+                </button>
+                <button type="button" onClick={() => share(selected.id)} className={`${control} inline-flex items-center gap-2`}>
+                  <Link2 className="h-4 w-4" aria-hidden="true" /> {copied === selected.id ? "Link copied" : "Copy link"}
+                </button>
+                <button type="button" aria-label="Previous title" onClick={() => step(-1)} className={control}><ChevronLeft className="h-4 w-4" /></button>
+                <button type="button" aria-label="Next title" onClick={() => step(1)} className={control}><ChevronRight className="h-4 w-4" /></button>
+              </div>
             </div>
           </div>
         )}
@@ -746,4 +938,4 @@ export function MoviesSection() {
   );
 }
 
-export default MoviesSection;
+export default MoviesSection;minder of how far curiosity, patience, and human persistence can carry us against impossible odds.",
