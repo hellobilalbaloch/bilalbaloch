@@ -3,7 +3,43 @@
 import React, { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
-import { POSTS, type PostMeta } from "@/app/lib/posts/page";
+
+interface PostMeta {
+  id: string;
+  title: string;
+  subtitle: string;
+  excerpt: string;
+  date: string;
+  readTime: string;
+  categoryLabel: string;
+  author: string;
+  coverSrc: string;
+}
+
+const POSTS: PostMeta[] = [
+  {
+    id: "why-learn-things-outside-the-box",
+    title: "Why Learn Things Outside the Box?",
+    subtitle: "Exploring interests beyond your main subjects can change how you learn and think.",
+    excerpt: "Why your free time is worth spending on subjects and skills outside your comfort zone.",
+    date: "January 1, 2027",
+    readTime: "4 min read",
+    categoryLabel: "Learning",
+    author: "Bilal Baloch",
+    coverSrc: "/images/blog/outside-the-box.jpg",
+  },
+  {
+    id: "concepts-are-stronger",
+    title: "Concepts Are Stronger Than Memorization",
+    subtitle: "Real understanding beats memorizing answers that only work once.",
+    excerpt: "Why understanding concepts creates knowledge that transfers to new problems.",
+    date: "December 28, 2026",
+    readTime: "5 min read",
+    categoryLabel: "Studying",
+    author: "Bilal Baloch",
+    coverSrc: "/images/blog/concepts.jpg",
+  },
+];
 
 const displayFont = Plus_Jakarta_Sans({
   subsets: ["latin"],

@@ -1,7 +1,16 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { POSTS } from "@/app/lib/posts/page";
+
+const POSTS = [
+  {
+    id: "1",
+    coverSrc: "/images/blog-placeholder.svg",
+    date: "Latest",
+    readTime: "5 min read",
+    title: "Explore the latest blog",
+  },
+];
 
 const displayFont = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["600", "700"] });
 
