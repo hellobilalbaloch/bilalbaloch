@@ -1,4 +1,4 @@
-// The one list of blog posts, used by the blog page and the home section.
+// lib/posts.ts
 export interface PostMeta {
   id: string;
   categoryLabel: string;
