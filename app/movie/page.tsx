@@ -540,7 +540,7 @@ const MOVIES: MovieEntry[] = [
     director: "David Leitch",
     genre: "Action · Crime · Thriller",
     note: "Bank robbers post their heists on social media while dodging the police.",
-    posterSrc: "/posters/how-to-rob-a-bank.jpg",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXqeqXuTV0hh86ACm8o2n95McctMhmlozW_HKrKSeY5g&s",
   },
   {
     id: "karwaan", year: "2027", releaseYear: "2018",
@@ -548,7 +548,7 @@ const MOVIES: MovieEntry[] = [
     director: "Akarsh Khurana",
     genre: "Comedy · Drama",
     note: "A road trip that starts with a mix-up over a body.",
-    posterSrc: "/posters/karwaan.jpg",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV6IErP1-duOKFqF0CiJXKz7i90fVrNFDgJUWSZgMiLQ&s=10",
   },
   {
     id: "train-to-busan", year: "2027", releaseYear: "2016",
@@ -564,7 +564,7 @@ const MOVIES: MovieEntry[] = [
     director: "Curry Barker",
     genre: "Horror",
     note: "A romantic wish comes true with frightening consequences.",
-    posterSrc: "/posters/obsession.jpg",
+    posterSrc:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9Yr-Vq6c8QCXwJA2YG7xLNR84xtrHNkiRHvDRkxnYcGMxgVIDVYajhqoJ&s=10"
   },
   {
     id: "deadpool", year: "2027", releaseYear: "2016",
@@ -572,7 +572,7 @@ const MOVIES: MovieEntry[] = [
     director: "Tim Miller",
     genre: "Action · Comedy",
     note: "A wisecracking mercenary hunts the man who changed his life.",
-    posterSrc: "/posters/deadpool.jpg",
+    posterSrc:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4SJlWS82ZENHMfH7NUDjkKc9C6SOU6_CjXFSJ4srMZw&s=10"
   },
   {
     id: "bajrangi-bhaijaan", year: "2027", releaseYear: "2015",
@@ -580,23 +580,7 @@ const MOVIES: MovieEntry[] = [
     director: "Kabir Khan",
     genre: "Comedy · Drama",
     note: "A devoted man sets out to take a lost girl home across the border.",
-    posterSrc: "/posters/bajrangi-bhaijaan.jpg",
-  },
-  {
-    id: "laila-majnu", year: "2027", releaseYear: "2018",
-    title: "Laila Majnu",
-    director: "Sajid Ali",
-    genre: "Romance · Drama",
-    note: "A modern Kashmir retelling of the classic love story.",
-    posterSrc: "/posters/laila-majnu.jpg",
-  },
-  {
-    id: "amor-y-matematicas", year: "2027", releaseYear: "2022",
-    title: "Amor y Matemáticas",
-    director: "Claudia Sainte-Luce",
-    genre: "Comedy · Music",
-    note: "A former boy-band singer finds his life shaken up.",
-    posterSrc: "/posters/amor-y-matematicas.jpg",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnfIktzPdfyliTrPvHAX_B2bhPcEkwfv3YbrHljMvR7A&s=10",
   },
   {
     id: "avengers-endgame", year: "2027", releaseYear: "2019",
@@ -604,7 +588,7 @@ const MOVIES: MovieEntry[] = [
     director: "Anthony Russo, Joe Russo",
     genre: "Action · Sci-Fi · Adventure",
     note: "The remaining Avengers try to undo Thanos’s damage.",
-    posterSrc: "/posters/avengers-endgame.jpg",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBHuijcDqq1e-2kRx2RbZqHAItrnpksbsA7eK8rTdoow&s=10",
   },
   {
     id: "avengers-infinity-war", year: "2027", releaseYear: "2018",
@@ -612,7 +596,7 @@ const MOVIES: MovieEntry[] = [
     director: "Anthony Russo, Joe Russo",
     genre: "Action · Sci-Fi · Adventure",
     note: "The Avengers face Thanos as he gathers the Infinity Stones.",
-    posterSrc: "/posters/avengers-infinity-war.jpg",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg2PUWO7Akl8W3xossqveJpnWOg6-ubLwsIuba-7v1Ug&s=10",
   },
   {
     id: "the-amazing-spider-man", year: "2027", releaseYear: "2012",
@@ -620,7 +604,7 @@ const MOVIES: MovieEntry[] = [
     director: "Marc Webb",
     genre: "Action · Adventure",
     note: "Peter Parker gets his powers and looks into his parents’ past.",
-    posterSrc: "/posters/the-amazing-spider-man.jpg",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHF2jK6V8JgJOVdW5JXqQs_1d5etJjGOZH3oRWx2N8yHvCFEWsPDeHlhjUhdDAEznQNHfG&s=10",
   },
   {
     id: "the-amazing-spider-man-2", year: "2027", releaseYear: "2014",
@@ -628,7 +612,7 @@ const MOVIES: MovieEntry[] = [
     director: "Marc Webb",
     genre: "Action · Adventure",
     note: "Peter juggles love, old secrets and new enemies.",
-    posterSrc: "/posters/the-amazing-spider-man-2.jpg",
+    posterSrc: "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p9957538_p_v12_ae.jpg"
   },
   {
     id: "spider-man-homecoming", year: "2027", releaseYear: "2017",
@@ -636,7 +620,7 @@ const MOVIES: MovieEntry[] = [
     director: "Jon Watts",
     genre: "Action · Comedy · Adventure",
     note: "A teenage Peter tries to prove himself against the Vulture.",
-    posterSrc: "/posters/spider-man-homecoming.jpg",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjWR52SVwUyfhtwiGuKZRajFAsU0mChAxamZhq67N8BCtDqT1Bo8aG3zAq&s=10",
   },
   {
     id: "spider-man-no-way-home", year: "2027", releaseYear: "2021",
@@ -644,7 +628,7 @@ const MOVIES: MovieEntry[] = [
     director: "Jon Watts",
     genre: "Action · Sci-Fi · Adventure",
     note: "A spell gone wrong brings visitors from other universes.",
-    posterSrc: "/posters/spider-man-no-way-home.jpg",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1jWAWY8Ubx4I57hNIK83hVSsz-KZnJLErYfZi298Fz6Z1yIgbVxA0CLo&s=10",
   },
 ];
 
