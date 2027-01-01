@@ -419,3 +419,331 @@
 // }
 
 // export default MoviesSection;
+
+
+"use client";
+
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Bookmark, Film, Search, Shuffle, X } from "lucide-react";
+import { Plus_Jakarta_Sans } from "next/font/google";
+
+const displayFont = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600", "700"] });
+
+interface MovieEntry {
+  id: string;
+  year: string; // year you added it to the list
+  releaseYear: string;
+  title: string;
+  director: string;
+  genre: string;
+  note: string;
+  posterSrc?: string;
+  series?: boolean;
+}
+
+const FAVORITE_ID = "3-idiots";
+const STORAGE_KEY = "movie-watchlist";
+
+const MOVIES: MovieEntry[] = [
+  {
+    id: "the-undeclared-war", year: "2027", releaseYear: "2022–2026", series: true,
+    title: "The Undeclared War",
+    director: "Peter Kosminsky, Paul McGuigan",
+    genre: "Thriller · Cyber Drama",
+    note: "High-pressure intelligence and cybersecurity tradecraft—sharp on how modern conflicts play out behind screens.",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXoUuqVXAOXmptm_-TowVg8jZNiOKybMfyDmTC4oQetA&s=10",
+  },
+  {
+    id: "avengers-doomsday", year: "2026", releaseYear: "2026",
+    title: "Avengers: Doomsday",
+    director: "Anthony Russo, Joe Russo",
+    genre: "Action · Sci-Fi · Adventure",
+    note: "Multiverse-scale stakes and ensemble tension—the kind of big-screen event that pulls the whole saga back into focus.",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDyhZh8ttlcTCtFK8rwWbw9bxDi3p7hVHEPrDEei2_Gg&s=10",
+  },
+  {
+    id: "interstellar", year: "2026", releaseYear: "2014",
+    title: "Interstellar",
+    director: "Christopher Nolan",
+    genre: "Sci-Fi · Drama",
+    note: "A reminder of how far curiosity, patience, and human persistence can carry us against impossible odds.",
+    posterSrc: "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+  },
+  {
+    id: "project-hail-mary", year: "2026", releaseYear: "2026",
+    title: "Project Hail Mary",
+    director: "Phil Lord, Christopher Miller",
+    genre: "Sci-Fi · Adventure",
+    note: "A lone astronaut wakes up light-years from Earth with no memory and has to piece together the science needed to save a dying sun.",
+    posterSrc: "https://s3.amazonaws.com/nightjarprod/content/uploads/sites/261/2026/02/16155842/iOb2fjXLbpJgyQXe46n1WtGCnaa-scaled.jpg",
+  },
+  {
+    id: "the-social-network", year: "2026", releaseYear: "2010",
+    title: "The Social Network",
+    director: "David Fincher",
+    genre: "Biography · Drama",
+    note: "Sharp dialogue and relentless momentum—captures the obsession of building software late at night from a dorm room.",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_cubwdtd0Z1tzSaIjUm6etIusbiKM7_n1JSd9QcoRNanohxMikdmRLtle&s=10",
+  },
+  {
+    id: "the-odyssey", year: "2026", releaseYear: "2026",
+    title: "The Odyssey",
+    director: "Christopher Nolan",
+    genre: "Action · Adventure · Epic",
+    note: "Homer’s mythic journey home reimagined on a massive practical scale—trials, endurance, and finding the way back against impossible odds.",
+    posterSrc: "https://upload.wikimedia.org/wikipedia/en/9/90/The_Odyssey_%282026_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  },
+  {
+    id: "stranger-things", year: "2025", releaseYear: "2016–2025", series: true,
+    title: "Stranger Things",
+    director: "The Duffer Brothers",
+    genre: "Sci-Fi · Horror · Mystery",
+    note: "A small town, 1980s synth atmosphere, and a group of friends unraveling a parallel dimension—great pacing and loyalty at the center of the story.",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2-w3hDDVjy7rwwGFSRe_PecpijqLFTbPpIjgYx3kXOxrCALT69o5E9rV5WIipcUbInhj_-gO6G2B19Q9-BCQWtn42uYmig9v01cMcTDc&s=10",
+  },
+  {
+    id: "breaking-bad", year: "2025", releaseYear: "2008–2013", series: true,
+    title: "Breaking Bad",
+    director: "Vince Gilligan",
+    genre: "Crime · Drama · Thriller",
+    note: "Every choice has weight and nothing happens by accident—one of the sharpest examples of long-form character writing and cause-and-effect storytelling.",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOcWkpWG_NRrU2M8-WB8EbEcJk7smhdrY1eO0ttKXm0bo2ooOEWxk3zBSbsFrSgSJh2OEKOQ&s=10",
+  },
+  {
+    id: "angrezi-medium", year: "2026", releaseYear: "2020",
+    title: "Angrezi Medium",
+    director: "Homi Adajania",
+    genre: "Comedy · Drama",
+    note: "Warm, funny, and quietly heartbreaking—Irrfan Khan anchors a story about sacrifice and chasing a bigger horizon.",
+    posterSrc: "https://m.media-amazon.com/images/M/MV5BZWFlNGQ4YzAtZWE4Yi00MDUwLThjZDYtYWU1MGM4ZGYwN2Y0XkEyXkFqcGc@._V1_.jpg",
+  },
+  {
+    id: "hindi-medium", year: "2026", releaseYear: "2017",
+    title: "Hindi Medium",
+    director: "Saket Chaudhary",
+    genre: "Comedy · Drama",
+    note: "Razor-sharp social satire with real heart—turns an absurd admissions race into a memorable family story.",
+    posterSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2nbnwUw4kvU-RWstSCA0fN_mJWp8NbjcPUrxJlhF3iw&s=10",
+  },
+  {
+    id: "3-idiots", year: "2023", releaseYear: "2009",
+    title: "3 Idiots",
+    director: "Rajkumar Hirani",
+    genre: "Comedy · Drama",
+    note: "Most recommended — my all-time favorite. A sharp, heartfelt reminder to chase real understanding and curiosity over blind memorization.",
+    posterSrc: "https://m.media-amazon.com/images/M/MV5BNzc4ZWQ3NmYtODE0Ny00YTQ4LTlkZWItNTBkMGQ0MmUwMmJlXkEyXkFqcGc@._V1_.jpg",
+  },
+];
+
+// Filter options come from the data, so a new year or genre appears by itself.
+const YEARS = Array.from(new Set(MOVIES.map((m) => m.year))).sort().reverse();
+const GENRES = Array.from(new Set(MOVIES.flatMap((m) => m.genre.split(" · ")))).sort();
+const startYear = (m: MovieEntry) => parseInt(m.releaseYear, 10);
+
+const control =
+  "rounded-xl border border-[#E5E5E3] bg-white px-3.5 py-2.5 text-sm text-[#13221F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#486851]";
+
+function Poster({ movie }: { movie: MovieEntry }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!movie.posterSrc || failed) {
+    return (
+      <div className="flex aspect-[2/3] w-full flex-col items-center justify-center gap-3 rounded-xl bg-[#E5E2D9] p-3 text-center text-[#13221F]">
+        <Film className="h-6 w-6" aria-hidden="true" />
+        <span className="text-sm font-medium">{movie.title}</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      // Catches images that failed before React attached onError.
+      ref={(img) => {
+        if (img?.complete && img.naturalWidth === 0) setFailed(true);
+      }}
+      src={movie.posterSrc}
+      alt={`${movie.title} poster`}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="aspect-[2/3] w-full rounded-xl bg-[#E5E2D9] object-cover"
+    />
+  );
+}
+
+export function MoviesSection() {
+  const [query, setQuery] = useState("");
+  const [year, setYear] = useState("all");
+  const [genre, setGenre] = useState("all");
+  const [type, setType] = useState("all");
+  const [sort, setSort] = useState("mine");
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [saved, setSaved] = useState<string[]>([]);
+  const [selected, setSelected] = useState<MovieEntry | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+      if (Array.isArray(stored)) setSaved(stored);
+    } catch {
+      // Storage blocked or corrupted: start with an empty watchlist.
+    }
+  }, []);
+
+  useEffect(() => {
+    if (selected && !dialogRef.current?.open) dialogRef.current?.showModal();
+  }, [selected]);
+
+  const toggleSaved = (id: string) => {
+    const next = saved.includes(id) ? saved.filter((s) => s !== id) : [...saved, id];
+    setSaved(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // The watchlist still works until the page is closed.
+    }
+  };
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = MOVIES.filter(
+      (m) =>
+        (!q || `${m.title} ${m.director}`.toLowerCase().includes(q)) &&
+        (year === "all" || m.year === year) &&
+        (genre === "all" || m.genre.split(" · ").includes(genre)) &&
+        (type === "all" || Boolean(m.series) === (type === "series")) &&
+        (!savedOnly || saved.includes(m.id))
+    );
+    if (sort === "title") list.sort((a, b) => a.title.localeCompare(b.title));
+    if (sort === "newest") list.sort((a, b) => startYear(b) - startYear(a));
+    return list;
+  }, [query, year, genre, type, sort, savedOnly, saved]);
+
+  const reset = () => {
+    setQuery("");
+    setYear("all");
+    setGenre("all");
+    setType("all");
+    setSavedOnly(false);
+  };
+
+  const select = (
+    label: string,
+    value: string,
+    onChange: (v: string) => void,
+    options: [string, string][]
+  ) => (
+    <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className={control}>
+      {options.map(([v, text]) => (
+        <option key={v} value={v}>{text}</option>
+      ))}
+    </select>
+  );
+
+  return (
+    <section id="movies" className="w-full scroll-mt-20 bg-[#F8F6F1] py-16 sm:py-24">
+      <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+        <h2 className={`${displayFont.className} text-4xl font-bold tracking-tight text-[#13221F] sm:text-5xl`}>
+          Movies and drama I recommend
+        </h2>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <label className="relative min-w-[220px] flex-1">
+            <Search className="absolute left-3.5 top-3 h-4 w-4 text-[#6E7275]" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search title or director"
+              aria-label="Search title or director"
+              className={`${control} w-full pl-10`}
+            />
+          </label>
+          {select("Type", type, setType, [["all", "Movies and series"], ["movie", "Movies"], ["series", "Series"]])}
+          {select("Genre", genre, setGenre, [["all", "All genres"], ...GENRES.map((g): [string, string] => [g, g])])}
+          {select("Year added", year, setYear, [["all", "All years"], ...YEARS.map((y): [string, string] => [y, `Added ${y}`])])}
+          {select("Sort", sort, setSort, [["mine", "My order"], ["newest", "Newest release"], ["title", "A to Z"]])}
+          <button type="button" aria-pressed={savedOnly} onClick={() => setSavedOnly(!savedOnly)}
+            className={`${control} ${savedOnly ? "!bg-[#13221F] !text-white" : ""}`}>
+            Watchlist ({saved.length})
+          </button>
+          <button type="button" disabled={!results.length}
+            onClick={() => setSelected(results[Math.floor(Math.random() * results.length)])}
+            className={`${control} inline-flex items-center gap-2 disabled:opacity-40`}>
+            <Shuffle className="h-4 w-4" aria-hidden="true" /> Pick for me
+          </button>
+        </div>
+
+        <p aria-live="polite" className="mt-5 text-sm text-[#6E7275]">
+          Showing {results.length} of {MOVIES.length}
+        </p>
+
+        {results.length === 0 ? (
+          <div className="mt-10 text-center text-[#595D60]">
+            <p>{savedOnly && !saved.length ? "Your watchlist is empty. Tap a bookmark to save a title." : "Nothing matches these filters."}</p>
+            <button type="button" onClick={reset} className={`${control} mt-4`}>Clear filters</button>
+          </div>
+        ) : (
+          <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">
+            {results.map((m) => (
+              <li key={m.id} className="relative">
+                <button type="button" onClick={() => setSelected(m)}
+                  className="group block w-full rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#486851] focus-visible:ring-offset-4">
+                  <Poster movie={m} />
+                  <span className={`${displayFont.className} mt-3 block font-semibold leading-snug text-[#13221F] group-hover:underline`}>
+                    {m.title}
+                  </span>
+                  <span className="mt-1 block text-xs text-[#6E7275]">
+                    {m.releaseYear}{m.series && ", series"}
+                  </span>
+                  {m.id === FAVORITE_ID && (
+                    <span className="mt-2 inline-block rounded-full bg-[#FEF08A] px-2.5 py-0.5 text-xs font-medium text-[#13221F]">
+                      My all-time favorite
+                    </span>
+                  )}
+                </button>
+                <button type="button" onClick={() => toggleSaved(m.id)}
+                  aria-pressed={saved.includes(m.id)} aria-label={`Save ${m.title} to watchlist`}
+                  className="absolute right-2 top-2 rounded-full bg-[#13221F]/85 p-2 text-white">
+                  <Bookmark className={`h-4 w-4 ${saved.includes(m.id) ? "fill-current" : ""}`} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="movie-title"
+        onClose={() => setSelected(null)}
+        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+        className="m-auto w-[min(92vw,640px)] rounded-2xl bg-white p-0 backdrop:bg-black/60"
+      >
+        {selected && (
+          <div className="grid gap-6 p-6 sm:grid-cols-[200px_1fr]">
+            <div className="mx-auto w-40 sm:w-full">
+              <Poster key={selected.id} movie={selected} />
+            </div>
+            <div className="text-[#13221F]">
+              <div className="flex items-start justify-between gap-3">
+                <h3 id="movie-title" className={`${displayFont.className} text-2xl font-bold`}>{selected.title}</h3>
+                <button type="button" aria-label="Close" onClick={() => dialogRef.current?.close()}>
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+              <p className="mt-2 text-sm text-[#6E7275]">{selected.releaseYear}, {selected.genre}</p>
+              <p className="mt-1 text-sm text-[#595D60]">Directed by {selected.director}</p>
+              <p className="mt-4 leading-relaxed">{selected.note}</p>
+              <button type="button" onClick={() => toggleSaved(selected.id)} className={`${control} mt-5`}>
+                {saved.includes(selected.id) ? "Remove from watchlist" : "Add to watchlist"}
+              </button>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </section>
+  );
+}
+
+export default MoviesSection;
